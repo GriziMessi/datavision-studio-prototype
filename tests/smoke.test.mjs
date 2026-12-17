@@ -18,6 +18,10 @@ test("batch identifiers and progress", () => {
   const rows = catalog.getCatalog();
   assert.equal(new Set(rows.map(x=>x.id)).size, rows.length);
   assert.ok(rows.every(x=>x.done >= 0 && x.done <= x.num));
+  assert.equal(rows.length,158);
+  assert.equal(rows[0].id.slice(0,8),"abc02016");
+  assert.ok(rows.every(row=>row.i>=2));
+  assert.equal(rows.filter(row=>row.num===0).length,9);
   const sample=rows.find(x=>x.id.startsWith('abc02016'));
   assert.deepEqual([sample.num,sample.done],[240,92]);
 });
