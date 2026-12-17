@@ -1,0 +1,182 @@
+.page0 .import .intro > .row {
+  flex-shrink: 0;
+}
+.page0 .import .intro p,
+.page0 .import .meta,
+.page0 .importLog small,
+.page0 .moveBatch p {
+  overflow-wrap: anywhere;
+}
+.page0 .import .meta .between {
+  align-items: flex-start;
+}
+.page0 .import .meta span,
+.page0 .importLog span {
+  flex: none;
+}
+.page0 .import .meta .between > div {
+  text-align: right;
+  max-height: 104px;
+  overflow: auto;
+}
+.page0 .multiLine,
+.page0 .newBatch,
+.page0 .sourceForm,
+.page0 .moveBatch {
+  background: var(--dim);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 14px;
+  gap: 12px;
+}
+.page0 .multiLine {
+  padding: 8px 10px;
+  flex-wrap: wrap;
+  background: var(--tint);
+}
+.page0 .multiLine span {
+  margin-right: auto;
+}
+.page0 .boxMark {
+  flex: none;
+  border: 1px solid var(--edge);
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  font: 11px/12px Arial;
+  text-align: center;
+  background: var(--white);
+}
+.page0 .selected .boxMark {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.page0 .tokens {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.page0 .tokens .chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: 22px;
+  padding-block: 4px;
+}
+.page0 .dispatch {
+  margin: 12px 0 10px;
+}
+.page0 .sourceForm label:not(.row) {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+}
+.page0 .sourceForm input,
+.page0 .sourceForm select {
+  font-weight: 400;
+}
+.page0 .sourceForm input[type="file"] {
+  padding: 5px;
+}
+.page0 .sourceForm input::file-selector-button {
+  font: inherit;
+  color: var(--fg);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--white);
+  cursor: pointer;
+}
+.page0 .pick {
+  height: 176px;
+  width: 100%;
+  background: var(--dim);
+  padding: 22px;
+}
+.page0 .pick > * {
+  pointer-events: none;
+}
+.page0 .pick:hover,
+.page0 .pick:focus-visible {
+  background: var(--tint);
+  border-color: var(--blue);
+}
+.page0 .storageRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.page0 .storageRow label {
+  flex: 1 1 134px;
+}
+.page0 .objects {
+  padding: 12px;
+  background: var(--white);
+  border: 1px dashed var(--edge);
+  border-radius: 10px;
+}
+.page0 .objects label {
+  cursor: pointer;
+}
+.page0 .importLog {
+  max-height: clamp(148px, calc(100dvh - 540px), 365px);
+  overflow: auto;
+}
+.page0 .importLog > div {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.page0 .importLog small {
+  display: block;
+  margin-top: 5px;
+}
+.page0 .importToast {
+  position: fixed;
+  z-index: 50;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: 0 6px 24px #10182824;
+  border-radius: 10px;
+  padding: 12px 20px;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  max-width: 500px;
+}
+.page0 .moveBatch {
+  margin: auto;
+  max-width: 408px;
+  color: var(--fg);
+  background: var(--white);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.page0 .moveBatch::backdrop {
+  background: #11182755;
+}
+.page0 .moveBatch p {
+  line-height: 1.7;
+  margin: 14px 0 20px;
+}
+.page0 .moveBatch .row {
+  justify-content: flex-end;
+}
+@media (max-width: 1380px) {
+  .page0 .import .intro {
+    flex-wrap: wrap;
+  }
+  .page0 .import .intro > .row {
+    flex-wrap: wrap;
+  }
+  .page0 .import .grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page0 .import .seg {
+    flex-wrap: wrap;
+  }
+}

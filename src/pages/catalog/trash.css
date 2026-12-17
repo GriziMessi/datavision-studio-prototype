@@ -1,0 +1,96 @@
+.page5 .trash .intro {
+  height: auto;
+  margin: 0;
+  padding: 16px 20px;
+  gap: 14px 20px;
+  flex-wrap: wrap;
+}
+.page5 .trash .intro > .row {
+  gap: 9px;
+  flex-shrink: 0;
+}
+.page5 .trash .intro .btn {
+  height: 34px;
+  padding-inline: 14px;
+}
+.page5 .trash .intro + table {
+  border-top: 1px solid var(--line);
+}
+.page5 .trash :is(th, td):first-child {
+  padding-left: 17px;
+}
+.page5 .trash :is(th, td):last-child {
+  padding-right: 20px;
+}
+.page5 .trash .trashSelection {
+  background: var(--tint);
+  border-block: 1px solid var(--line);
+  padding: 9px 20px;
+}
+.page5 .trashSelection span {
+  margin-right: auto;
+}
+.page5 .trash input[type="checkbox"]:enabled,
+.page5 .trash tbody tr:has(input) {
+  cursor: pointer;
+}
+.page5 .trash tbody tr.trashChecked {
+  background: var(--tint);
+}
+.page5 .trash td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+.page5 .trash .trashEmpty {
+  text-align: center;
+  vertical-align: middle;
+  color: var(--muted);
+  height: 100px;
+}
+.page5 .trashConfirm,
+.page5 .trashNotice {
+  color: var(--fg);
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px #10182824;
+  border-radius: 14px;
+}
+.page5 .trashConfirm {
+  width: 432px;
+  padding: 22px;
+}
+.page5 .trashConfirm::backdrop {
+  background: #11182755;
+}
+.page5 .trashConfirm ul {
+  background: var(--soft);
+  border-radius: 9px;
+  margin: 14px 0;
+  padding: 6px 12px;
+  max-height: 32vh;
+  overflow: auto;
+}
+.page5 .trashConfirm li {
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.page5 .trashConfirm li code {
+  flex-shrink: 0;
+}
+.page5 .trashConfirm p {
+  line-height: 1.7;
+  color: var(--muted);
+}
+.page5 .trashConfirm .row {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.page5 .trashNotice {
+  position: fixed;
+  top: 74px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  padding: 12px 20px;
+  border-radius: 10px;
+  pointer-events: none;
+}

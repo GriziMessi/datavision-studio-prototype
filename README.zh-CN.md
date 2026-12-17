@@ -1,0 +1,85 @@
+# DataVision Studio · 视觉数据生产工作台
+
+[English](README.md) · 简体中文
+
+这套交互原型展示了一个视觉数据批次从素材导入、标注复核到数据集导出的过程。访客还可以选择示例数据，查看训练前的检查结果并运行模拟作业。
+
+**Sylvan, Qishu Wen** · 产品经理、产品设计负责人<br>
+React 18 · TypeScript · Vite · 中文界面 · 仅限非商业使用
+
+<!-- access:start -->
+[在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
+<!-- access:end -->
+
+![批次中心中的检测和分割批次、筛选条件与标注进度](docs/screenshots/batches.jpg)
+
+## 用一个批次体验复核流程
+
+演示账号和密码均为 **`v1_demo02`**。登录只在本地生效，请使用虚构信息和测试文件。
+
+1. 进入「批次」，搜索 `abc02016`，点击名称打开[右侧详情](docs/screenshots/drawer.jpg)。该批次有 240 张素材，已标注 92 张。
+2. 进入「复核」，搜索 `1183`。页面只显示一张图。点击「整批入库」，在[确认框](docs/screenshots/archive.jpg)核对本次入库的 92 张图片。
+3. 确认后可以导出数据集 ZIP。切换到「统计」，搜索 `cone`，再导出 CSV，文件中只包含筛选结果。
+
+刷新页面会重置演示数据。同一标签页的登录状态可能保留，点击右上角头像可以退出。
+
+## 产品架构与岗位协作
+
+```mermaid
+flowchart LR
+  I[导入] --> B[批次中心]
+  B --> A[标注]
+  A --> R[复核]
+  R --> D[数据集导出]
+  D -.示例数据.-> T[训练模拟]
+  B <--> X[回收站]
+  B -.-> S[统计]
+  H[健康] -.-> I
+```
+
+采集人员组织素材，标注人员处理图片，复核人员核对成果，算法工程师检查数据集。项目管理人员关注生产进度，系统管理员查看运行状态。首版以单一账号展示八个页面，标注工作区演示空队列，训练使用独立的示例数据。
+
+## 八个工作区
+
+| 页面 | 体验内容 |
+| --- | --- |
+| [数据导入](docs/screenshots/import.jpg) | 选择批次和七种来源，包含[数据集回导](docs/screenshots/dataset.jpg)。 |
+| [批次中心](docs/screenshots/drawer.jpg) | 按任务类型筛选、查看详情、批量管理。 |
+| [标注工作区](docs/screenshots/annotate.jpg) | 查看空队列、画布、标签面板及不可操作的原因。 |
+| [复核与导出](docs/screenshots/review.jpg) | 查看示例图、筛选、整批入库、导出数据集。 |
+| [标注成果统计](docs/screenshots/stats.jpg) | 对比采集端，按当前筛选条件下载明细。 |
+| [批次回收站](docs/screenshots/trash.jpg) | 单条或批量恢复，按原短 ID 查询。 |
+| [系统健康](docs/screenshots/health.jpg) | 对照采集任务和预标数据的模拟指标。 |
+| [模型训练](docs/screenshots/queue.jpg) | 选择标签、核对数据切分、运行模拟作业。 |
+
+## 交互设计与 AI 辅助开发
+
+点击行可在列表旁查看详情，勾选复选框用于批量操作。复核页单独标明整批入库的范围，防止将屏幕中显示的图片数量理解为入库数量。
+
+Codex 辅助完成了 React 实现、模拟逻辑和浏览器验证。详见[产品说明、流程图与设计决策](docs/product/README.md)。
+
+## 本地运行
+
+准备 Node.js 24 与 pnpm 11.25.0，在仓库根目录运行以下命令。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+使用桌面版 Chrome 或 Edge 打开 Vite 输出的本地地址。
+
+### 离线版本
+
+```sh
+pnpm build
+pnpm test
+```
+
+双击 `dist/datavision-studio.html`。部署入口 `dist/pages/index.html` 与它内容一致。摄像头、对象存储、远程地址和训练任务均使用模拟逻辑，无需后端或环境密钥。ZIP 和 CSV 会下载到本机。
+
+## 文档与许可
+
+[HTML 说明书](docs/user-guide/guide.html)（下载后打开） · [PDF 说明书](docs/user-guide/guide.pdf) · [Word 说明书](docs/user-guide/guide.docx) · [验证方法](docs/verification.md) · [版本记录](CHANGELOG.md)
+
+作者独立维护。允许学习、修改和非商业再发布，须保留原作者署名与项目来源。详见[使用许可](LICENSE)、[署名声明](NOTICE.md)和[第三方许可](THIRD_PARTY_LICENSES.txt)。

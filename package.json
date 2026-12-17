@@ -1,0 +1,30 @@
+{
+  "name": "datavision-studio-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "pnpm run check && vite build && node inline.mjs",
+    "test": "node --test tests/smoke.test.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "typescript": "5.7.3",
+    "vite": "6.4.6",
+    "prettier": "3.5.3"
+  },
+  "version": "1.0.0",
+  "author": "Sylvan, Qishu Wen",
+  "license": "SEE LICENSE IN LICENSE",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
