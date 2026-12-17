@@ -1,4 +1,4 @@
-# DataVision Studio · 视觉数据生产工作台
+# 视觉数据生产工作台
 
 [English](README.md) · 简体中文
 
