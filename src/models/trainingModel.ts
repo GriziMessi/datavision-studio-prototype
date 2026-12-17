@@ -31,7 +31,7 @@ const base = [
   "truck_crane",
 ];
 export const datasets = Array.from({ length: 106 }, (_, i) => {
-  const b = batches[i + 7];
+  const b = batches.find((batch) => batch.i === i + 7)!;
   const name =
     [
       "演示相机-框-1-1201-1",
