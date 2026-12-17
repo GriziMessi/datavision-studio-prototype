@@ -5,7 +5,7 @@ English · [简体中文](README.zh-CN.md)
 An interactive computer vision data management prototype covering data ingestion, annotation, quality review, dataset export and model training simulation.
 
 **Sylvan, Qishu Wen** · Product Manager & Product Design Lead<br>
-React 18 · TypeScript · Vite · Non-commercial use
+**Non-commercial use**
 
 <!-- access:start -->
 [Live demo](https://grizimessi.github.io/datavision-studio-prototype/) · [Offline HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [Source](src/) · [Guide](docs/user-guide/guide.pdf)
