@@ -131,7 +131,6 @@ export function TrashPage() {
   return (
     <>
       <Head
-        area="新版平台 · 批次管理"
         title="回收站"
         sub="移入回收站的批次默认保留 30 天；恢复后素材、标注和复核记录原样回来，旧领取租约不会恢复。"
       >
