@@ -1,3 +1,4 @@
+import {h,translate} from "../i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import "./resultActions.css";
 
@@ -55,7 +56,7 @@ export function download(name: string, file: Blob) {
   const url = URL.createObjectURL(file);
   const a = document.createElement("a");
   a.href = url;
-  a.download = name;
+  a.download = translate(name);
   document.body.append(a);
   try {
     a.click();
@@ -86,7 +87,7 @@ export function statsCSV(rows: LabelRow[], devices: string[]) {
   ];
   const csv = values
     .map((row) =>
-      row.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(","),
+      row.map((v) => '"' + translate(String(v)).replaceAll('"', '""') + '"').join(","),
     )
     .join("\r\n");
   return new Blob(["\uFEFF", csv, "\r\n"], { type: "text/csv;charset=utf-8" });
