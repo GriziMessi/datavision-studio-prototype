@@ -1,3 +1,5 @@
+import {Language} from "./components/Language";
+import {h,Fragment,translate,useEnglish} from "./i18n";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
 import {
@@ -96,9 +98,10 @@ function Workspace({ logout }: { logout: () => void }) {
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
+  const en=useEnglish();
   useEffect(() => {
-    document.title = crumbs[page] + " · DataVision Studio";
-  }, [page]);
+    document.title = translate(crumbs[page]) + " · " + translate("视觉数据生产工作台");
+  }, [page,en]);
   function go(p: number, i = defaults[p]) {
     location.hash = "/v1/" + routes[p] + (i === defaults[p] ? "" : "/" + i);
   }
@@ -126,14 +129,14 @@ function Workspace({ logout }: { logout: () => void }) {
               className={i === page ? "active" : ""}
             >
               <Icon size={19} strokeWidth={1.8} />
-              {names[i]}
+              {en && i===1?"Batches":names[i]}
             </button>
           ))}
         </nav>
         <div className="body">
           <header className="top">
             <div className="row">
-              DataVision Studio<span style={{ opacity: 0.45 }}>/</span>
+              视觉数据生产工作台<span style={{ opacity: 0.45 }}>/</span>
               <b>{crumbs[page]}</b>
             </div>
             {step >= 0 && (
@@ -166,7 +169,7 @@ function Workspace({ logout }: { logout: () => void }) {
                   <option>全部批次</option>
                 </select>
               )}
-              <button
+              <Language/><button
                 className="moon"
                 title="切换主题"
                 onClick={() => theme(!dark)}
