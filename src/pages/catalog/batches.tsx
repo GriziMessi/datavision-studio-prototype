@@ -158,7 +158,6 @@ export function Catalog() {
   return (
     <>
       <Head
-        area="新版平台 · 数据资产"
         title="批次中心"
         sub="按检测与分割分类浏览批次，查看素材规模、标注进度和状态；选定批次后进入导入或复核。"
       >
