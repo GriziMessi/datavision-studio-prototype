@@ -27,14 +27,22 @@ React 18 · TypeScript · Vite · 仅限非商业使用
 
 ```mermaid
 flowchart LR
-  I[导入] --> B[批次中心]
-  B --> A[标注]
-  A --> R[复核]
-  R --> D[数据集导出]
-  D -.数据.-> T[训练模拟]
-  B <--> X[回收站]
-  B -.-> S[统计]
-                  H[健康]
+    I[导入] --> B[批次中心]
+
+    B --> A[标注]
+    B <--> X[回收站]
+    B -.-> S[统计]
+
+    A --> R[复核]
+    R --> D[数据集导出]
+    D -.数据.-> T[训练]
+
+    S ~~~ P1[" "]
+    P1 ~~~ P2[" "]
+    P2 ~~~ H[健康]
+
+    classDef hidden fill:transparent,stroke:transparent,color:transparent;
+    class P1,P2 hidden;
 ```
 
 采集人员组织素材，标注人员处理图片，复核人员核对成果，算法工程师检查数据集，项目管理人员关注生产进度，系统管理员查看运行状态。
