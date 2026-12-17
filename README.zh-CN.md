@@ -8,7 +8,7 @@
 React 18 · TypeScript · Vite · 仅限非商业使用
 
 <!-- access:start -->
-[在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.html)
+[在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
 <!-- access:end -->
 
 ![批次中心中的检测和分割批次、筛选条件与标注进度](docs/screenshots/batches.jpg)
@@ -34,7 +34,7 @@ flowchart LR
   D -.数据.-> T[训练模拟]
   B <--> X[回收站]
   B -.-> S[统计]
-  H[健康]
+                  H[健康]
 ```
 
 采集人员组织素材，标注人员处理图片，复核人员核对成果，算法工程师检查数据集，项目管理人员关注生产进度，系统管理员查看运行状态。
