@@ -1,3 +1,5 @@
+import {Language} from "./Language";
+import {h,translate,useEnglish} from "../i18n";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { LogOut } from "lucide-react";
 import { user } from "./ui";
@@ -22,9 +24,10 @@ export function saveSession(active: boolean) {
 
 export function Login({ enter }: { enter: () => void }) {
   const [error, setError] = useState("");
+  const en=useEnglish();
   useEffect(() => {
-    document.title = "平台登录 · DataVision Studio";
-  }, []);
+    document.title = translate("平台登录 · 视觉数据生产工作台");
+  }, [en]);
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -36,7 +39,7 @@ export function Login({ enter }: { enter: () => void }) {
   }
   return (
     <div className="login-screen">
-      <form
+      <Language/><form
         className="login-card"
         aria-labelledby="login-title"
         onSubmit={submit}
@@ -44,7 +47,7 @@ export function Login({ enter }: { enter: () => void }) {
         autoComplete="off"
       >
         <h1 id="login-title">平台登录</h1>
-        <p>DataVision Studio</p>
+        <p>视觉数据生产工作台</p>
         <label>
           用户名
           <input
