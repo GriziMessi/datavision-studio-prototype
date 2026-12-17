@@ -8,32 +8,31 @@ export const labels = [
 ];
 export const user = "v1_demo02";
 const series = [
-  "演示相机-分割-2-1214",
-  "演示航拍-分割-1-1214-1",
   "演示航拍-框-2-1209-3（返工）",
   "样例区-A-检测-001",
   "样例区-B-检测-002",
   "样例区-B-检测-002",
 ];
-export const batches = Array.from({ length: 160 }, (_, i) => {
+// Keep the original numeric keys for saved links and sample data.
+export const batches = Array.from({ length: 158 }, (_, index) => {
+  const i = index + 2;
   const seg =
-      i < 2 ||
       (i >= 6 && i <= 8) ||
       (i >= 10 && i <= 137 && i % 2 === 0) ||
       i === 152 ||
       i === 154,
     num =
       i < 10
-        ? [0, 0, 240, 100, 100, 0, 132, 120, 170, 168][i]
+        ? [240, 100, 100, 0, 132, 120, 170, 168][index]
         : i >= 152
           ? 0
           : 60 + ((i * 17) % 250);
   const id =
-    (0xabc00010 + i * 4099).toString(16).slice(-8) +
+    (0xabc02016 + index * 4099).toString(16).slice(-8) +
     "-da18-4100-ba46-" +
     (246808130000 + i);
   const name =
-    series[i] ||
+    series[index] ||
     (i < 15 || i % 3 ? "演示航拍" : "演示相机") +
       "-样本-" +
       (seg ? "分割" : "框") +
