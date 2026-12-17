@@ -64,15 +64,15 @@ const routes = [
   "health",
   "train",
 ];
-const defaults = [0, 0, -1, 2, -1, 0, 0, 0];
+const defaults = [batches[0].i, 0, -1, 2, -1, 0, 0, 0];
 function read() {
   const page = Math.max(0, routes.indexOf(location.hash.split("/")[2]));
   const i = Number(location.hash.split("/")[3]);
   return {
     page,
     id:
-      batches[i] ||
-      (page === 0 && Number.isSafeInteger(i) && i >= batches.length)
+      batches.some((b) => b.i === i) ||
+      (page === 0 && Number.isSafeInteger(i) && i > batches[batches.length - 1].i)
         ? i
         : defaults[page],
   };
