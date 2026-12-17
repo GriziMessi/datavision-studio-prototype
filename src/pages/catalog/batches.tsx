@@ -1,3 +1,4 @@
+import {h,Fragment,translate} from "../../i18n";
 import { Detail, RecyclePrompt, CatalogCreate } from "./catalogPanels";
 import {
   type CatalogRow,
@@ -86,7 +87,7 @@ export function Catalog() {
   let match = groups[kind]
     .filter(
       (b) =>
-        (b.name + b.id).toLowerCase().includes(q.trim().toLowerCase()) &&
+        (b.name + b.id+" "+translate(b.name + b.id)).toLowerCase().includes(q.trim().toLowerCase()) &&
         (!state || b.stored === (state === 2)) &&
         (!content || !!b.num === (content === 1)),
     )
