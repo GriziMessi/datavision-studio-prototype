@@ -11,14 +11,16 @@ React 18 · TypeScript · Vite · 仅限非商业使用
 [在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
 <!-- access:end -->
 
-![批次中心中的检测和分割批次、筛选条件与标注进度](docs/screenshots/batches.jpg)
+![批次中心中的检测和分割批次、筛选条件与标注进度](docs/screenshots/zh-CN/batches.jpg)
 
 ## 用一个批次体验复核流程
 
+首次打开默认为简体中文。点击登录页右上角或主题按钮左侧的「语言」，选择 English。切回中文时选择 Language → 简体中文。浏览器允许本地存储时会记住选择。
+
 演示账号和密码均为 **`v1_demo02`**。登录只在本地生效，请使用虚构信息和测试文件。
 
-1. 进入「批次」，搜索 `abc02016`，点击名称打开[右侧详情](docs/screenshots/drawer.jpg)。该批次有 240 张素材，已标注 92 张。
-2. 进入「复核」，搜索 `1183`。页面只显示一张图。点击「整批入库」，在[确认框](docs/screenshots/archive.jpg)核对本次入库的 92 张图片。
+1. 进入「批次」，搜索 `abc02016`，点击名称打开[右侧详情](docs/screenshots/zh-CN/drawer.jpg)。该批次有 240 张素材，已标注 92 张。
+2. 进入「复核」，搜索 `1183`。页面只显示一张图。点击「整批入库」，在[确认框](docs/screenshots/zh-CN/archive.jpg)核对本次入库的 92 张图片。
 3. 确认后可以导出数据集 ZIP。切换到「统计」，搜索 `cone`，再导出 CSV，文件中只包含筛选结果。
 
 刷新页面会重置演示数据。同一标签页的登录状态可能保留，点击右上角头像可以退出。
@@ -51,14 +53,14 @@ flowchart LR
 
 | 页面 | 体验内容 |
 | --- | --- |
-| [数据导入](docs/screenshots/import.jpg) | 选择批次和七种来源，包含[数据集回导](docs/screenshots/dataset.jpg)。 |
-| [批次中心](docs/screenshots/drawer.jpg) | 按任务类型筛选、查看详情、批量管理。 |
-| [标注工作区](docs/screenshots/annotate.jpg) | 查看空队列、画布、标签面板及不可操作的原因。 |
-| [复核与导出](docs/screenshots/review.jpg) | 查看示例图、筛选、整批入库、导出数据集。 |
-| [标注成果统计](docs/screenshots/stats.jpg) | 对比采集端，按当前筛选条件下载明细。 |
-| [批次回收站](docs/screenshots/trash.jpg) | 单条或批量恢复，按原短 ID 查询。 |
-| [系统健康](docs/screenshots/health.jpg) | 对照采集任务和预标数据的模拟指标。 |
-| [模型训练](docs/screenshots/queue.jpg) | 选择标签、核对数据切分、运行模拟作业。 |
+| [数据导入](docs/screenshots/zh-CN/import.jpg) | 选择批次和七种来源，包含[数据集回导](docs/screenshots/zh-CN/dataset.jpg)。 |
+| [批次中心](docs/screenshots/zh-CN/drawer.jpg) | 按任务类型筛选、查看详情、批量管理。 |
+| [标注工作区](docs/screenshots/zh-CN/annotate.jpg) | 查看空队列、画布、标签面板及不可操作的原因。 |
+| [复核与导出](docs/screenshots/zh-CN/review.jpg) | 查看示例图、筛选、整批入库、导出数据集。 |
+| [标注成果统计](docs/screenshots/zh-CN/stats.jpg) | 对比采集端，按当前筛选条件下载明细。 |
+| [批次回收站](docs/screenshots/zh-CN/trash.jpg) | 单条或批量恢复，按原短 ID 查询。 |
+| [系统健康](docs/screenshots/zh-CN/health.jpg) | 对照采集任务和预标数据的模拟指标。 |
+| [模型训练](docs/screenshots/zh-CN/queue.jpg) | 选择标签、核对数据切分、运行模拟作业。 |
 
 ## 本地运行
 
@@ -82,6 +84,6 @@ pnpm test
 
 ## 文档与许可
 
-[HTML 说明书](docs/user-guide/guide.html)（下载后打开） · [验证方法](docs/verification.md) · [版本记录](CHANGELOG.md)
+[中英双语 HTML 手册](docs/user-guide/guide.html)（下载后打开） · [验证方法](docs/verification.md) · [版本记录](CHANGELOG.md)
 
 作者独立维护。允许学习、修改和非商业再发布，须保留原作者署名与项目来源。详见[使用许可](LICENSE)、[署名声明](NOTICE.md)和[第三方许可](THIRD_PARTY_LICENSES.txt)。
