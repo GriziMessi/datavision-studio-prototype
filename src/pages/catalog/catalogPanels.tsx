@@ -1,3 +1,4 @@
+import {h} from "../../i18n";
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Pentagon, Square, Trash2, X, Plus } from "lucide-react";
 import { ctx, Btn, Seg, user } from "../../components/ui";
