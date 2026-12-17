@@ -1,0 +1,192 @@
+import { createRoot } from "react-dom/client";
+import { useState, useEffect } from "react";
+import {
+  CloudUpload,
+  Boxes,
+  PenTool,
+  ShieldCheck,
+  ChartColumn,
+  Trash2,
+  Activity,
+  Cpu,
+  Moon,
+  Sun,
+  Timer,
+} from "lucide-react";
+import { ctx, BatchSelect, batches } from "./components/ui";
+import { Account, Login, hasSession, saveSession } from "./components/account";
+import { ImportPage } from "./pages/import/importPage";
+import { Catalog } from "./pages/catalog/batches";
+import { TrashPage } from "./pages/catalog/trash";
+import { Training } from "./pages/training/training";
+import { Annotate, Review } from "./pages/quality";
+import { Stats, Health } from "./pages/reports";
+import "./style.css";
+const pages = [
+  ImportPage,
+  Catalog,
+  Annotate,
+  Review,
+  Stats,
+  TrashPage,
+  Health,
+  Training,
+];
+const names = [
+  "导入",
+  "批次",
+  "标注",
+  "复核",
+  "统计",
+  "回收站",
+  "健康",
+  "训练",
+];
+const crumbs = [
+  "数据导入",
+  "批次中心",
+  "标注工作区",
+  "复核与导出",
+  "标注成果统计",
+  "批次回收站",
+  "系统健康",
+  "模型训练",
+];
+const routes = [
+  "import",
+  "batches",
+  "annotate",
+  "admin-qc",
+  "stats",
+  "trash",
+  "health",
+  "train",
+];
+const defaults = [0, 0, -1, 2, -1, 0, 0, 0];
+function read() {
+  const page = Math.max(0, routes.indexOf(location.hash.split("/")[2]));
+  const i = Number(location.hash.split("/")[3]);
+  return {
+    page,
+    id:
+      batches[i] ||
+      (page === 0 && Number.isSafeInteger(i) && i >= batches.length)
+        ? i
+        : defaults[page],
+  };
+}
+function App() {
+  const [signedIn, setSignedIn] = useState(hasSession);
+  function switchSession(next: boolean) {
+    saveSession(next);
+    history.replaceState(null, "", next ? "#/v1/import" : "#/login");
+    setSignedIn(next);
+  }
+  return signedIn ? (
+    <Workspace logout={() => switchSession(false)} />
+  ) : (
+    <Login enter={() => switchSession(true)} />
+  );
+}
+function Workspace({ logout }: { logout: () => void }) {
+  const [{ page, id }, set] = useState(read),
+    [dark, theme] = useState(false);
+  useEffect(() => {
+    let update = () => set(read());
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
+  useEffect(() => {
+    document.title = crumbs[page] + " · DataVision Studio";
+  }, [page]);
+  function go(p: number, i = defaults[p]) {
+    location.hash = "/v1/" + routes[p] + (i === defaults[p] ? "" : "/" + i);
+  }
+  let Page = pages[page],
+    step = [0, -1, 2, 3][page] ?? -1;
+  return (
+    <ctx.Provider value={{ page, id, go }}>
+      <div className={"app page" + page + (dark ? " dark" : "")}>
+        <nav>
+          <div className="brand">V1</div>
+          {[
+            CloudUpload,
+            Boxes,
+            PenTool,
+            ShieldCheck,
+            ChartColumn,
+            Trash2,
+            Activity,
+            Cpu,
+          ].map((Icon, i) => (
+            <button
+              title={crumbs[i]}
+              key={i}
+              onClick={() => go(i)}
+              className={i === page ? "active" : ""}
+            >
+              <Icon size={19} strokeWidth={1.8} />
+              {names[i]}
+            </button>
+          ))}
+        </nav>
+        <div className="body">
+          <header className="top">
+            <div className="row">
+              DataVision Studio<span style={{ opacity: 0.45 }}>/</span>
+              <b>{crumbs[page]}</b>
+            </div>
+            {step >= 0 && (
+              <div className="steps">
+                {["导入", "预标", "标注", "复核", "导出"].map((s, i) => (
+                  <span
+                    className={i < step ? "done" : i === step ? "current" : ""}
+                    key={i}
+                  >
+                    <em>{i < step ? "✓" : i + 1}</em>
+                    {s}
+                  </span>
+                ))}
+              </div>
+            )}
+            <div className="row right">
+              {page === 2 && (
+                <>
+                  批次
+                  <BatchSelect all />
+                  <span className="chip green">
+                    <Timer size={13} />
+                    未领取租约
+                  </span>
+                </>
+              )}
+              {page === 3 && <BatchSelect />}
+              {page === 4 && (
+                <select aria-label="全部批次" disabled>
+                  <option>全部批次</option>
+                </select>
+              )}
+              <button
+                className="moon"
+                title="切换主题"
+                onClick={() => theme(!dark)}
+              >
+                {dark ? <Sun size={15} /> : <Moon size={15} />}
+              </button>
+              <Account key={page} logout={logout} />
+            </div>
+          </header>
+          <main key={page}>
+            <div className="inner">
+              <Page />
+            </div>
+          </main>
+        </div>
+      </div>
+    </ctx.Provider>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);
+
+import "./pages.css";
+import "./components/account.css";

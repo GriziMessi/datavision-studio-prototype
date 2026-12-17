@@ -1,0 +1,126 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { LogOut } from "lucide-react";
+import { user } from "./ui";
+
+// Only a tab-scoped flag is needed for this offline demo.
+const sessionKey = "datavision-demo:" + location.pathname;
+export function hasSession() {
+  try {
+    return sessionStorage.getItem(sessionKey) === "active";
+  } catch {
+    return false;
+  }
+}
+export function saveSession(active: boolean) {
+  try {
+    if (active) sessionStorage.setItem(sessionKey, "active");
+    else sessionStorage.removeItem(sessionKey);
+  } catch {
+    // File viewers may disallow storage. React state still works until reload.
+  }
+}
+
+export function Login({ enter }: { enter: () => void }) {
+  const [error, setError] = useState("");
+  useEffect(() => {
+    document.title = "平台登录 · DataVision Studio";
+  }, []);
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    if (data.get("username") === user && data.get("password") === user) {
+      enter();
+    } else {
+      setError("用户名或密码错误，请重新输入");
+    }
+  }
+  return (
+    <div className="login-screen">
+      <form
+        className="login-card"
+        aria-labelledby="login-title"
+        onSubmit={submit}
+        onInput={() => setError("")}
+        autoComplete="off"
+      >
+        <h1 id="login-title">平台登录</h1>
+        <p>DataVision Studio</p>
+        <label>
+          用户名
+          <input
+            name="username"
+            type="text"
+            required
+            placeholder="请输入用户名"
+            spellCheck={false}
+            autoCapitalize="none"
+          />
+        </label>
+        <label>
+          密码
+          <input
+            name="password"
+            type="password"
+            required
+            placeholder="请输入密码"
+          />
+        </label>
+        <button type="submit">登录</button>
+        <div role="alert">{error}</div>
+      </form>
+    </div>
+  );
+}
+
+export function Account({ logout }: { logout: () => void }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function outside(e: PointerEvent) {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  return (
+    <div
+      className="account"
+      ref={root}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <button
+        className="user"
+        ref={trigger}
+        aria-expanded={open}
+        aria-controls={open ? "account-options" : undefined}
+        onClick={() => setOpen(!open)}
+      >
+        <i>V</i>
+        {user}
+        <span>管理员</span>
+      </button>
+      {open && (
+        <div id="account-options">
+          <button onClick={logout}>
+            <LogOut size={15} />
+            退出登录
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

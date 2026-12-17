@@ -1,0 +1,58 @@
+.app.page4 .top .account .user {
+  width: 144px;
+  white-space: nowrap;
+}
+:is(.page3, .page4) .resultDialog {
+  padding: 0;
+  width: min(440px, 90vw);
+  max-height: 90dvh;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--fg);
+  border-radius: 16px;
+  box-shadow: 0 16px 50px #10182833;
+  font-size: 13px;
+}
+:is(.page3, .page4) .resultDialog::backdrop {
+  background: #11182766;
+}
+:is(.page3, .page4) .resultDialog > .column {
+  padding: 22px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+:is(.page3, .page4) .resultDialog h2 {
+  font-size: 16px;
+}
+:is(.page3, .page4) .resultNotice {
+  position: fixed;
+  top: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 20px;
+  box-shadow: 0 6px 24px #10182824;
+  z-index: 15;
+  pointer-events: none;
+}
+.page4 .resultDialog {
+  width: min(720px, 90vw);
+}
+.page4 .resultDialog .scene {
+  border-radius: 10px;
+}
+.page4 .detail .emptyStats {
+  text-align: center;
+  padding: 32px;
+}
+.page3 .resultDialog .storeSummary {
+  padding: 12px 14px;
+  background: var(--soft);
+  border-radius: 9px;
+  line-height: 2;
+}
+.page3 .resultDialog .storeSummary span {
+  color: var(--muted);
+}
