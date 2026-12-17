@@ -1,3 +1,4 @@
+import {h,Fragment,translate} from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import {
   Boxes,
@@ -188,7 +189,7 @@ export function Training() {
     [busy, refresh] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const list = datasets.filter((b) =>
-    (b.name + b.tags.join(" ")).toLowerCase().includes(q.toLowerCase().trim()),
+    (b.name + b.tags.join(" ")+" "+translate(b.name + b.tags.join(" "))).toLowerCase().includes(q.toLowerCase().trim()),
   );
   const all = list.length > 0 && list.every((b) => selected.includes(b.i));
   const options = inventory(selected);
