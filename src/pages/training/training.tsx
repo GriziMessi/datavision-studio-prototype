@@ -281,7 +281,6 @@ export function Training() {
   return (
     <>
       <Head
-        area="模型生产 · 训练与发布"
         title="模型训练"
         sub="用已通过质检的标注数据训练检测模型；示例数据和权重信息仅留在本地，训练与推理均为模拟。"
       >
