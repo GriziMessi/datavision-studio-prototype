@@ -603,10 +603,10 @@ tbody tr:hover {
 }
 .language{position:relative;flex:none;z-index:100}
 .language button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px;height:32px;border-radius:8px;border:1px solid var(--line,#ccd4df);background:var(--white,white);color:var(--ink,#172239);font-size:13px}
-.language>div{position:absolute;top:38px;right:0;background:var(--white,white);padding:5px;border:1px solid var(--line,#ccd4df);border-radius:10px;box-shadow:0 6px 22px #12214021}
+.language>div{position:absolute;top:38px;left:50%;transform:translateX(-50%);background:var(--white,white);padding:5px;border:1px solid var(--line,#ccd4df);border-radius:10px;box-shadow:0 6px 22px #12214021}
 .language>div button{width:126px;border:none}
 .language button:hover{color:#3377ee;background:var(--tint,#eef4ff)}
-.login-screen>.language{position:absolute;top:22px;right:24px}
+.login-screen>.language{position:absolute;top:22px;right:36px}
 :lang(en) nav button{font-size:11px}
 html[lang=en] .btn{font-size:12px}
 html[lang=en] .steps span{padding:3px}
