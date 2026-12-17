@@ -1,3 +1,4 @@
+import {h,Fragment} from "../i18n";
 import { useState, useEffect } from "react";
 import { getTrash } from "../models/catalogStore";
 import {
