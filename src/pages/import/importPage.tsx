@@ -1,3 +1,4 @@
+import {h,Fragment,translate} from "../../i18n";
 import { useContext, useEffect, useRef, useState } from "react";
 import { CloudUpload, ListChecks, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { ctx, Head, Btn, Empty, Find, Seg } from "../../components/ui";
@@ -143,7 +144,7 @@ export function ImportPage() {
   const [limit, showCount] = useState(50);
   const b = rows.find((x) => x.i === id) ?? rows[0];
   const list = rows.filter((x) =>
-    (x.name + " " + x.id).toLowerCase().includes(q.trim().toLowerCase()),
+    (x.name + " " + x.id+" "+translate(x.name + " " + x.id)).toLowerCase().includes(q.trim().toLowerCase()),
   );
   const typed = parseTags(tags),
     effective = typed.length ? typed : b?.names || [];
