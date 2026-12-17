@@ -61,12 +61,10 @@ export function Refresh({
   );
 }
 export function Head({
-  area,
   title,
   sub,
   children,
 }: {
-  area: string;
   title: string;
   sub: string;
   children?: N;
@@ -74,7 +72,6 @@ export function Head({
   return (
     <header className="head between">
       <div>
-        <p className="eyebrow">{area}</p>
         <h1>{title}</h1>
         <p className="sub">{sub}</p>
       </div>
@@ -192,20 +189,16 @@ export function Viewpoint({ anno = false }) {
 }
 export function BatchSelect({ all = false }) {
   let { page, id, go } = useContext(ctx);
+  const choices = batches.filter((b) => all || b.done);
+  const offset = all ? 1 : 0;
   return (
     <Select
       width={240}
-      index={
-        all
-          ? id + 1
-          : batches.filter((b) => b.done).findIndex((b) => b.i === id)
-      }
-      set={(i) => go(page, all ? i - 1 : batches.filter((b) => b.done)[i].i)}
+      index={choices.findIndex((b) => b.i === id) + offset}
+      set={(i) => go(page, choices[i - offset]?.i ?? -1)}
       items={[
         ...(all ? ["全部批次"] : []),
-        ...batches
-          .filter((b) => all || b.done)
-          .map((b) => b.name + (all ? "（" + b.num + " 张）" : "")),
+        ...choices.map((b) => b.name + (all ? "（" + b.num + " 张）" : "")),
       ]}
     />
   );
