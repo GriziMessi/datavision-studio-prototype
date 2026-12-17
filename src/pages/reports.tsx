@@ -90,7 +90,6 @@ export function Stats() {
   return (
     <>
       <Head
-        area="标注成果 · 数据中心"
         title="标注成果统计"
         sub="按端（无人机 / 手机 / 摄像头）汇总数据总量、已标注数量，并统计各端标签的实例标注成果"
       >
@@ -329,7 +328,6 @@ export function Health() {
   return (
     <>
       <Head
-        area="平台运维 · 状态监控"
         title="系统健康"
         sub="模拟固定监控采集任务与预标数据的状态；页面每 30 秒自动刷新，可在后台标签页暂停。"
       >
