@@ -17,9 +17,9 @@ React 18 · TypeScript · Vite · Non-commercial use
 
 Use **`v1_demo02` for both username and password**. These public demo values unlock a local interface. Use fictional data only.
 
-1. Open **批次** (Batches), search for `abc02016` and click the row. The [details panel](docs/screenshots/drawer.jpg) shows 240 images, 92 labeled.
-2. Open **复核** (Review). Search for `1183`. Only one image remains visible. Click **整批入库** and check the [confirmation](docs/screenshots/archive.jpg). It covers all 92 reviewed images.
-3. Confirm to enable the dataset ZIP export. Open **统计** (Statistics), search for `cone` and export CSV. The CSV follows the current filters.
+1. Open **Batches**, search for `abc02016` and click the row. The [details panel](docs/screenshots/drawer.jpg) shows 240 images, 92 labeled.
+2. Open **Review**. Search for `1183`. Only one image remains visible. Click **整批入库** and check the [confirmation](docs/screenshots/archive.jpg). It covers all 92 reviewed images.
+3. Confirm to enable the dataset ZIP export. Open **Statistics**, search for `cone` and export CSV. The CSV follows the current filters.
 
 A refresh resets the mock records. The demo login can survive a refresh in the same tab. Select the avatar to sign out.
 
