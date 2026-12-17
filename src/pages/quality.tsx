@@ -41,7 +41,6 @@ export function Annotate() {
   return (
     <>
       <Head
-        area="新版平台 · 人工精标"
         title="标注工作区"
         sub="按批次领取 15 张为一组，逐图完成全量标注并提交人工审阅；队列里的图片只属于当前账号。"
       >
@@ -200,7 +199,7 @@ function ReviewGrid({ id }: { id: number }) {
   const [stored, setStored] = useState(() => isStored(id));
   const [confirming, confirmStore] = useState(false);
   const { notify, message } = useResultNotice();
-  let b = batches[id],
+  let b = batches.find((batch) => batch.i === id)!,
     n = b.done,
     [fold, toggle] = useState(false),
     [status, setStatus] = useState(0),
@@ -306,7 +305,6 @@ function ReviewGrid({ id }: { id: number }) {
   return (
     <>
       <Head
-        area="管理员 · 复核与导出"
         title="批量复核"
         sub="按批次实时复核：通过/退回后立即更新，每页 15 张；全部决定并补齐视角后才能整批入库，入库后才能导出。"
       >
