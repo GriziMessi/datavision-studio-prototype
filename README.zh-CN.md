@@ -5,7 +5,7 @@
 这套交互原型展示了一个视觉数据批次从素材导入、标注复核到数据集导出的过程。访客还可以选择示例数据，查看训练前的检查结果并运行模拟作业。
 
 **Sylvan, Qishu Wen** · 产品经理、产品设计负责人<br>
-React 18 · TypeScript · Vite · 仅限非商业使用
+**仅限非商业使用**
 
 <!-- access:start -->
 [在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
