@@ -1,5 +1,8 @@
 name: Build DataVision Studio
 on:
+  push:
+    branches: [main]
+    paths: ['package.json']
   workflow_dispatch:
     inputs:
       publish:
@@ -43,7 +46,7 @@ jobs:
             dist/SHA256SUMS.txt
           if-no-files-found: error
       - name: Check public links and version
-        if: inputs.publish
+        if: inputs.publish || (github.event_name == 'push' && github.event.before == '73143326523cf93c9ff475838aceb65059a6a9a7')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -59,7 +62,7 @@ jobs:
           echo "tag=$version" >> "$GITHUB_OUTPUT"
         id: version
       - uses: actions/upload-pages-artifact@v4
-        if: inputs.publish
+        if: inputs.publish || (github.event_name == 'push' && github.event.before == '73143326523cf93c9ff475838aceb65059a6a9a7')
         with:
           path: dist/pages
     env:
@@ -69,7 +72,7 @@ jobs:
 
   deploy:
     needs: build
-    if: inputs.publish
+    if: inputs.publish || (github.event_name == 'push' && github.event.before == '73143326523cf93c9ff475838aceb65059a6a9a7')
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -83,7 +86,7 @@ jobs:
 
   release:
     needs: [build, deploy]
-    if: inputs.publish
+    if: inputs.publish || (github.event_name == 'push' && github.event.before == '73143326523cf93c9ff475838aceb65059a6a9a7')
     runs-on: ubuntu-latest
     permissions:
       contents: write
