@@ -52,7 +52,7 @@ function copyBatch(b: (typeof batches)[number], names: string[]): Batch {
   };
 }
 // Import-only, in-memory records. Keep the shared fixture and every other route unchanged.
-let next = batches.length;
+let next = batches[batches.length - 1].i + 1;
 let rows = batches.map((b) =>
   copyBatch(b, b.tags === 26 ? equipment : labels.slice(0, b.tags)),
 );
