@@ -5,10 +5,10 @@
 这套交互原型展示了一个视觉数据批次从素材导入、标注复核到数据集导出的过程。访客还可以选择示例数据，查看训练前的检查结果并运行模拟作业。
 
 **Sylvan, Qishu Wen** · 产品经理、产品设计负责人<br>
-React 18 · TypeScript · Vite · 中文界面 · 仅限非商业使用
+React 18 · TypeScript · Vite · 仅限非商业使用
 
 <!-- access:start -->
-[在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
+[在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.html)
 <!-- access:end -->
 
 ![批次中心中的检测和分割批次、筛选条件与标注进度](docs/screenshots/batches.jpg)
@@ -31,13 +31,13 @@ flowchart LR
   B --> A[标注]
   A --> R[复核]
   R --> D[数据集导出]
-  D -.示例数据.-> T[训练模拟]
+  D -.数据.-> T[训练模拟]
   B <--> X[回收站]
   B -.-> S[统计]
-  H[健康] -.-> I
+  H[健康]
 ```
 
-采集人员组织素材，标注人员处理图片，复核人员核对成果，算法工程师检查数据集。项目管理人员关注生产进度，系统管理员查看运行状态。首版以单一账号展示八个页面，标注工作区演示空队列，训练使用独立的示例数据。
+采集人员组织素材，标注人员处理图片，复核人员核对成果，算法工程师检查数据集，项目管理人员关注生产进度，系统管理员查看运行状态。
 
 ## 八个工作区
 
@@ -51,12 +51,6 @@ flowchart LR
 | [批次回收站](docs/screenshots/trash.jpg) | 单条或批量恢复，按原短 ID 查询。 |
 | [系统健康](docs/screenshots/health.jpg) | 对照采集任务和预标数据的模拟指标。 |
 | [模型训练](docs/screenshots/queue.jpg) | 选择标签、核对数据切分、运行模拟作业。 |
-
-## 交互设计与 AI 辅助开发
-
-点击行可在列表旁查看详情，勾选复选框用于批量操作。复核页单独标明整批入库的范围，防止将屏幕中显示的图片数量理解为入库数量。
-
-Codex 辅助完成了 React 实现、模拟逻辑和浏览器验证。详见[产品说明、流程图与设计决策](docs/product/README.md)。
 
 ## 本地运行
 
