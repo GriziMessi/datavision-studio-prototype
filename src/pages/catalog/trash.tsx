@@ -1,3 +1,4 @@
+import {h,Fragment,translate} from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import { RefreshCw, RotateCcw, Search } from "lucide-react";
 import { Btn, Head, user } from "../../components/ui";
@@ -73,7 +74,7 @@ export function TrashPage() {
   const [pending, setPending] = useState<RecordRow[]>([]);
   const [notice, setNotice] = useState<{ text: string; refresh?: boolean }>();
   const rows = allRows.filter((row) =>
-    (row.name + " " + row.id).toLowerCase().includes(query),
+    (row.name + " " + row.id+" "+translate(row.name + " " + row.id)).toLowerCase().includes(query),
   );
   const selected = rows.filter((row) => checked.includes(row.i));
   const allSelected = !!rows.length && selected.length === rows.length;
