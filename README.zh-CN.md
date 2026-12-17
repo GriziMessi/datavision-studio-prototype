@@ -82,6 +82,6 @@ pnpm test
 
 ## 文档与许可
 
-[HTML 说明书](docs/user-guide/guide.html)（下载后打开） · [PDF 说明书](docs/user-guide/guide.pdf) · [Word 说明书](docs/user-guide/guide.docx) · [验证方法](docs/verification.md) · [版本记录](CHANGELOG.md)
+[HTML 说明书](docs/user-guide/guide.html)（下载后打开） · [验证方法](docs/verification.md) · [版本记录](CHANGELOG.md)
 
 作者独立维护。允许学习、修改和非商业再发布，须保留原作者署名与项目来源。详见[使用许可](LICENSE)、[署名声明](NOTICE.md)和[第三方许可](THIRD_PARTY_LICENSES.txt)。
