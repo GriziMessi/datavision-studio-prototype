@@ -5,7 +5,7 @@ English · [简体中文](README.zh-CN.md)
 An interactive computer vision data management prototype covering data ingestion, annotation, quality review, dataset export and model training simulation.
 
 **Sylvan, Qishu Wen** · Product Manager & Product Design Lead<br>
-React 18 · TypeScript · Vite · Chinese interface · Non-commercial use
+React 18 · TypeScript · Vite · Non-commercial use
 
 <!-- access:start -->
 [Live demo](https://grizimessi.github.io/datavision-studio-prototype/) · [Offline HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [Source](src/) · [Guide](docs/user-guide/guide.pdf)
@@ -27,17 +27,25 @@ A refresh resets the mock records. The demo login can survive a refresh in the s
 
 ```mermaid
 flowchart LR
-  I[Import] --> B[Batch center]
-  B --> A[Annotation]
-  A --> R[Review]
-  R --> D[Dataset export]
-  D -. Sample datasets .-> T[Training simulation]
-  B <--> X[Recycle bin]
-  B -.-> S[Statistics]
-  H[Health] -.-> I
+    I[Import] --> B[Batch center]
+
+    B --> A[Annotation]
+    B <--> X[Recycle bin]
+    B -.-> S[Statistics]
+
+    A --> R[Review]
+    R --> D[Dataset export]
+    D -.Datasets.-> T[Training]
+
+    S ~~~ P1[" "]
+    P1 ~~~ P2[" "]
+    P2 ~~~ H[Health]
+
+    classDef hidden fill:transparent,stroke:transparent,color:transparent;
+    class P1,P2 hidden;
 ```
 
-The diagram describes the product workflow. Collectors organize material, annotators label it and reviewers check the results. ML engineers inspect datasets, project managers monitor progress and administrators monitor service health. One demo account shows all eight screens. The annotation queue starts empty. Training runs against sample data and does not start a GPU job.
+The diagram describes the product workflow. Collectors organize material, annotators label it and reviewers check the results. ML engineers inspect datasets, project managers monitor progress and administrators monitor service health.
 
 ## Explore the interface
 
@@ -51,12 +59,6 @@ The diagram describes the product workflow. Collectors organize material, annota
 | [Recycle bin](docs/screenshots/trash.jpg) | Restore one or several batches and look up their original IDs. |
 | [Health](docs/screenshots/health.jpg) | Compare collection and pre-labeling indicators using simulated counters. |
 | [Training](docs/screenshots/queue.jpg) | Select labels, check dataset splits and run a simulated job. |
-
-## Design decisions
-
-Opening a row preserves the batch list alongside its details. A checkbox selects a batch for a bulk action. Review keeps the full batch scope visible even when a search narrows the grid. These distinctions help a reviewer check the target before acting.
-
-Codex assisted with React implementation, simulation logic and browser checks. The [design notes and workflow diagrams](docs/product/README.md) document the boundaries between the product design and the interactive demo.
 
 ## Run locally
 
@@ -80,6 +82,6 @@ Open `dist/datavision-studio.html` directly. The identical `dist/pages/index.htm
 
 ## Documentation and use
 
-[Chinese HTML guide](docs/user-guide/guide.html) (download to open) · [PDF guide](docs/user-guide/guide.pdf) · [Word guide](docs/user-guide/guide.docx) · [Verification](docs/verification.md) · [Changes](CHANGELOG.md)
+[Chinese HTML guide](docs/user-guide/guide.html) (download to open) · [Verification](docs/verification.md) · [Changes](CHANGELOG.md)
 
 Independently maintained portfolio. Non-commercial study, modification and redistribution are permitted with attribution and source credit under the [license](LICENSE). See the [notice](NOTICE.md) and [third-party licenses](THIRD_PARTY_LICENSES.txt).
