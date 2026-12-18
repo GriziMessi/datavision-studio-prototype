@@ -7,7 +7,7 @@ An interactive computer vision data management prototype covering data ingestion
 **Sylvan, Qishu Wen** · Product Manager & Product Design Lead<br>
 **Non-commercial use**
 
-**v1.1.0 is now available.** Import, annotation, review, statistics and simulated training now share batch data.
+**v1.2.0 is now available.** Use the overlapping cards to switch languages and the Light/Dark slider to change themes.
 
 <!-- access:start -->
 [Live demo](https://grizimessi.github.io/datavision-studio-prototype/) · [Offline HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [Source](src/) · [Guide](docs/user-guide/guide.pdf)
@@ -15,54 +15,41 @@ An interactive computer vision data management prototype covering data ingestion
 
 ![Batch center with detection and segmentation totals, filters and progress](docs/screenshots/en/batches.jpg)
 
-## Try one batch
+## Review and archive a sample batch
 
-The interface starts in Simplified Chinese. Choose **语言 → English** on the sign-in screen or next to the theme switch. **Language → 简体中文** switches back. Your browser remembers the selection when storage is available.
+The interface opens in Simplified Chinese. Select the overlapping cards in the upper right and choose **English(US)**. Enter **`v1_demo02` for both username and password**. Use test images only.
 
-Use **`v1_demo02` for both username and password**. These public demo values unlock a local interface. Use fictional data only.
+1. In **Batches**, search for `abc02016` and open the [batch details](docs/screenshots/en/drawer.jpg). The sample starts with 240 images, including 92 labeled and approved images.
+2. Choose **Review** and search for `1183`. Only [1183.png](docs/screenshots/en/filter.jpg) appears. Select **Archive batch**. The [confirmation dialog](docs/screenshots/en/archive.jpg) includes all 92 approved images, even those hidden by the filter. The 148 unlabeled images stay outside the archive.
+3. Confirm to download a dataset ZIP or select the archived batch directly in **Train**. With all labels selected, [preflight](docs/screenshots/en/labels.jpg) shows 74 training, 9 validation and 9 test images.
 
-1. Open **Batches**, search for `abc02016` and click the row. The [details panel](docs/screenshots/en/drawer.jpg) shows 240 images, 92 labeled.
-2. Open **Review**. Search for `1183`. Only one image remains visible. Click **Archive batch** and check the [confirmation](docs/screenshots/en/archive.jpg). It covers all 92 reviewed images.
-3. Confirm to enable the dataset ZIP export. Open **Stats**, search for `circular_sign` and export CSV. The CSV follows the current filters.
+To try the return workflow, create a batch, set a viewpoint and import a test image. Claim the image in **Annotate**, draw a box and submit it for review. Returning it in **Review** puts it back in the annotation queue.
 
-Batch data, annotations and training jobs are saved in this browser when local storage is available. Use the avatar menu to reset demo data or sign out.
+When browser storage is available, your progress survives a refresh. To repeat the example, open the avatar menu and choose **Reset demo**. Confirming clears your demo progress.
 
-## Product architecture
+## Workflow and team roles
 
-```mermaid
-flowchart LR
-    I[Import] --> B[Batch center]
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/workflow-en-dark.svg">
+  <img src="docs/diagrams/workflow-en-light.svg" width="100%" alt="Images go from import through annotation and review. Return images for edits or archive the batch for export and training.">
+</picture>
 
-    B --> A[Annotation]
-    B <--> X[Recycle bin]
-    B -.-> S[Statistics]
+Collectors import images into batches. Annotators claim images and submit their work. Reviewers can return images for edits or archive the batch once every image in review has approval and a viewpoint. ML engineers can build training snapshots directly from archived batches.
 
-    A --> R[Review]
-    R --> D[Dataset export]
-    D -.Datasets.-> T[Training]
+Project managers track delivery through batch progress and annotation statistics. Administrators monitor collection and pre-labeling in Health. The demo account covers all six roles.
 
-    S ~~~ P1[" "]
-    P1 ~~~ P2[" "]
-    P2 ~~~ H[Health]
+## Eight workspaces
 
-    classDef hidden fill:transparent,stroke:transparent,color:transparent;
-    class P1,P2 hidden;
-```
-
-The diagram describes the product workflow. Collectors organize material, annotators label it and reviewers check the results. ML engineers inspect datasets, project managers monitor progress and administrators monitor service health.
-
-## Explore the interface
-
-| Workspace | What to try |
+| Workspace | What you can do |
 | --- | --- |
-| [Import](docs/screenshots/en/import.jpg) | Choose a batch and explore seven sources, including [dataset ZIP](docs/screenshots/en/dataset.jpg). |
-| [Batches](docs/screenshots/en/drawer.jpg) | Filter by task type, inspect details or select multiple rows. |
-| [Annotation](docs/screenshots/en/annotate.jpg) | Claim up to 15 images, draw boxes or polygons, save drafts and submit images for review. |
-| [Review](docs/screenshots/en/review.jpg) | Preview a generated image, filter, archive a batch and export a dataset. |
-| [Statistics](docs/screenshots/en/stats.jpg) | Compare capture devices and export filtered rows. |
-| [Recycle bin](docs/screenshots/en/trash.jpg) | Restore one or several batches and look up their original IDs. |
-| [Health](docs/screenshots/en/health.jpg) | Compare collection and pre-labeling indicators using simulated counters. |
-| [Training](docs/screenshots/en/queue.jpg) | Select an archived batch, check label coverage and dataset splits, then submit a simulated job. |
+| [Import](docs/screenshots/en/import.jpg) | Create or select a batch, set viewpoints and labels, and choose from seven sources including local images, video frames and [dataset ZIPs](docs/screenshots/en/dataset.jpg). |
+| [Batches](docs/screenshots/en/batches.jpg) | Filter by type and status, check labeling progress and open Import or Review from batch details. |
+| [Annotate](docs/screenshots/en/annotate.jpg) | Claim up to 15 images, draw boxes or polygons, save drafts, submit work and revise returned annotations. |
+| [Review](docs/screenshots/en/review.jpg) | Zoom in to inspect annotations, approve or return images individually or in bulk, then archive the batch and export a dataset ZIP. |
+| [Stats](docs/screenshots/en/stats.jpg) | Track labeling coverage and pending reviews. Filter by device, annotation type or label and export the results as CSV. |
+| [Trash](docs/screenshots/en/trash.jpg) | Find batches by name or short ID and restore one or several during the retention period. |
+| [Health](docs/screenshots/en/health.jpg) | Inspect collection jobs, pre-labeling backlogs and recent errors. |
+| [Train](docs/screenshots/en/queue.jpg) | Select archived batches and labels, check dataset splits, create snapshots and queue simulated training jobs. |
 
 ## Run locally
 
