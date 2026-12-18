@@ -1,6 +1,6 @@
 # DataVision Studio
 
-English · [简体中文](README.zh-CN.md)
+English|[简体中文](README.zh-CN.md)
 
 This interactive prototype follows a batch of images through import, annotation and review, then shows how to export a dataset or train a model.
 
