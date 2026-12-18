@@ -8,8 +8,6 @@ An interactive computer vision data management prototype covering data ingestion
 
 **v1.2.0 is now available.**
 
-**Non-commercial use.**
-
 <!-- access:start -->
 [Live demo](https://grizimessi.github.io/datavision-studio-prototype/) · [Offline HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [Source](src/) · [Guide](docs/user-guide/guide.pdf)
 <!-- access:end -->
@@ -76,4 +74,4 @@ Open `dist/datavision-studio.html` directly. The identical `dist/pages/index.htm
 
 [Bilingual HTML guide](docs/user-guide/guide.html) (download to open) · [Verification](docs/verification.md) · [Changes](CHANGELOG.md)
 
-Independently maintained portfolio. Non-commercial study, modification and redistribution are permitted with attribution and source credit under the [license](LICENSE). See the [notice](NOTICE.md) and [third-party licenses](THIRD_PARTY_LICENSES.txt).
+Independently maintained portfolio. Study, modification and redistribution are permitted with attribution and source credit under the [license](LICENSE). See the [notice](NOTICE.md) and [third-party licenses](THIRD_PARTY_LICENSES.txt).
