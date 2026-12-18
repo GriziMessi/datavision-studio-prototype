@@ -7,6 +7,8 @@
 **Sylvan, Qishu Wen** · 产品经理、产品设计负责人<br>
 **仅限非商业使用**
 
+**v1.1.0 现已发布。** 导入、标注、复核、统计与模拟训练现已共享批次数据。
+
 <!-- access:start -->
 [在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
 <!-- access:end -->
@@ -21,9 +23,9 @@
 
 1. 进入「批次」，搜索 `abc02016`，点击名称打开[右侧详情](docs/screenshots/zh-CN/drawer.jpg)。该批次有 240 张素材，已标注 92 张。
 2. 进入「复核」，搜索 `1183`。页面只显示一张图。点击「整批入库」，在[确认框](docs/screenshots/zh-CN/archive.jpg)核对本次入库的 92 张图片。
-3. 确认后可以导出数据集 ZIP。切换到「统计」，搜索 `cone`，再导出 CSV，文件中只包含筛选结果。
+3. 确认后可以导出数据集 ZIP。切换到「统计」，搜索 `circular_sign`，再导出 CSV，文件中只包含筛选结果。
 
-刷新页面会重置演示数据。同一标签页的登录状态可能保留，点击右上角头像可以退出。
+浏览器允许本地存储时，刷新会保留批次、标注和训练记录。点击右上角头像可重置演示数据或退出登录。
 
 ## 产品架构与岗位协作
 
@@ -55,12 +57,12 @@ flowchart LR
 | --- | --- |
 | [数据导入](docs/screenshots/zh-CN/import.jpg) | 选择批次和七种来源，包含[数据集回导](docs/screenshots/zh-CN/dataset.jpg)。 |
 | [批次中心](docs/screenshots/zh-CN/drawer.jpg) | 按任务类型筛选、查看详情、批量管理。 |
-| [标注工作区](docs/screenshots/zh-CN/annotate.jpg) | 查看空队列、画布、标签面板及不可操作的原因。 |
+| [标注工作区](docs/screenshots/zh-CN/annotate.jpg) | 一次最多领取 15 张，绘制检测框或多边形，保存草稿并提交审阅。 |
 | [复核与导出](docs/screenshots/zh-CN/review.jpg) | 查看示例图、筛选、整批入库、导出数据集。 |
 | [标注成果统计](docs/screenshots/zh-CN/stats.jpg) | 对比采集端，按当前筛选条件下载明细。 |
 | [批次回收站](docs/screenshots/zh-CN/trash.jpg) | 单条或批量恢复，按原短 ID 查询。 |
 | [系统健康](docs/screenshots/zh-CN/health.jpg) | 对照采集任务和预标数据的模拟指标。 |
-| [模型训练](docs/screenshots/zh-CN/queue.jpg) | 选择标签、核对数据切分、运行模拟作业。 |
+| [模型训练](docs/screenshots/zh-CN/queue.jpg) | 从已入库批次选择训练数据和标签，核对切分后提交模拟作业。 |
 
 ## 本地运行
 
@@ -80,7 +82,7 @@ pnpm build
 pnpm test
 ```
 
-双击 `dist/datavision-studio.html`。部署入口 `dist/pages/index.html` 与它内容一致。摄像头、对象存储、远程地址和训练任务均使用模拟逻辑，无需后端或环境密钥。ZIP 和 CSV 会下载到本机。
+双击 `dist/datavision-studio.html`。部署入口 `dist/pages/index.html` 与它内容一致。本机图片使用压缩预览。摄像头、对象存储、远程地址和训练任务均使用模拟逻辑，无需后端或环境密钥。ZIP 和 CSV 会下载到本机。
 
 ## 文档与许可
 
