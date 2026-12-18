@@ -1,23 +1,21 @@
-DataVision Studio Non-Commercial License 1.0
+MIT License
 
-This license covers the original code, documentation, illustrations and demo
-materials provided with DataVision Studio by the applicable rights holders.
-The credited author is Sylvan, Qishu Wen.
+Copyright (c) 2026 Sylvan, Qishu Wen
 
-You may use, study, copy, modify and share the covered materials, including
-modified versions, for non-commercial purposes only. Learning, teaching,
-research and personal experimentation are permitted on a non-commercial basis.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-When sharing an original or modified copy, retain this license and the notices
-that came with the covered materials. Credit Sylvan, Qishu Wen and identify
-DataVision Studio and the original repository datavision-studio-prototype
-as the source. Include the original repository URL when available.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-You may not sell the covered materials, provide them as part of a paid
-service, or otherwise use them for commercial advantage. Commercial use
-requires separate permission from the applicable rights holders.
-
-Third-party works remain under their respective licenses. This license
-does not grant rights to any enterprise backend, private records or marks.
-The materials are provided as is, without warranty, to the extent permitted
-by applicable law.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

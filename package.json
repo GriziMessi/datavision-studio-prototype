@@ -22,7 +22,7 @@
   },
   "version": "1.2.0",
   "author": "Sylvan, Qishu Wen",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": ">=22.13.0"
