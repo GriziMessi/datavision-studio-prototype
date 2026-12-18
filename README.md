@@ -7,6 +7,8 @@ An interactive computer vision data management prototype covering data ingestion
 **Sylvan, Qishu Wen** · Product Manager & Product Design Lead<br>
 **Non-commercial use**
 
+**v1.1.0 is now available.** Import, annotation, review, statistics and simulated training now share batch data.
+
 <!-- access:start -->
 [Live demo](https://grizimessi.github.io/datavision-studio-prototype/) · [Offline HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [Source](src/) · [Guide](docs/user-guide/guide.pdf)
 <!-- access:end -->
@@ -21,9 +23,9 @@ Use **`v1_demo02` for both username and password**. These public demo values unl
 
 1. Open **Batches**, search for `abc02016` and click the row. The [details panel](docs/screenshots/en/drawer.jpg) shows 240 images, 92 labeled.
 2. Open **Review**. Search for `1183`. Only one image remains visible. Click **Archive batch** and check the [confirmation](docs/screenshots/en/archive.jpg). It covers all 92 reviewed images.
-3. Confirm to enable the dataset ZIP export. Open **Stats**, search for `cone` and export CSV. The CSV follows the current filters.
+3. Confirm to enable the dataset ZIP export. Open **Stats**, search for `circular_sign` and export CSV. The CSV follows the current filters.
 
-A refresh resets the mock records. The demo login can survive a refresh in the same tab. Select the avatar to sign out.
+Batch data, annotations and training jobs are saved in this browser when local storage is available. Use the avatar menu to reset demo data or sign out.
 
 ## Product architecture
 
@@ -55,12 +57,12 @@ The diagram describes the product workflow. Collectors organize material, annota
 | --- | --- |
 | [Import](docs/screenshots/en/import.jpg) | Choose a batch and explore seven sources, including [dataset ZIP](docs/screenshots/en/dataset.jpg). |
 | [Batches](docs/screenshots/en/drawer.jpg) | Filter by task type, inspect details or select multiple rows. |
-| [Annotation](docs/screenshots/en/annotate.jpg) | Inspect the queue, canvas and label panel in the empty state. |
+| [Annotation](docs/screenshots/en/annotate.jpg) | Claim up to 15 images, draw boxes or polygons, save drafts and submit images for review. |
 | [Review](docs/screenshots/en/review.jpg) | Preview a generated image, filter, archive a batch and export a dataset. |
 | [Statistics](docs/screenshots/en/stats.jpg) | Compare capture devices and export filtered rows. |
 | [Recycle bin](docs/screenshots/en/trash.jpg) | Restore one or several batches and look up their original IDs. |
 | [Health](docs/screenshots/en/health.jpg) | Compare collection and pre-labeling indicators using simulated counters. |
-| [Training](docs/screenshots/en/queue.jpg) | Select labels, check dataset splits and run a simulated job. |
+| [Training](docs/screenshots/en/queue.jpg) | Select an archived batch, check label coverage and dataset splits, then submit a simulated job. |
 
 ## Run locally
 
@@ -80,7 +82,7 @@ pnpm build
 pnpm test
 ```
 
-Open `dist/datavision-studio.html` directly. The identical `dist/pages/index.html` is the static deployment entry. Camera, storage, remote URLs and weights are simulated. No backend, credentials or environment files are required. Generated ZIPs and CSVs are real local downloads.
+Open `dist/datavision-studio.html` directly. The identical `dist/pages/index.html` is the static deployment entry. Local images use compressed previews. Camera capture, object storage, remote URLs and model training are simulated. No backend, credentials or environment files are required. Generated ZIPs and CSVs are real local downloads.
 
 ## Documentation and use
 
