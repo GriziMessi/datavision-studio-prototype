@@ -12,11 +12,13 @@
 [在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
 <!-- access:end -->
 
-## 用一个批次体验复核与入库
+## 平台体验
 
 ![批次中心中的检测和分割批次、筛选条件与标注进度](docs/screenshots/zh-CN/batches.jpg)
 
 登录页和工作台右上角都可以通过双层卡片图标切换语言。演示账号和密码均为 **`v1_demo02`**。使用测试素材。
+
+**用一个批次体验复核与入库**
 
 1. 在「批次」搜索 `abc02016`，点击结果行打开[批次详情](docs/screenshots/zh-CN/drawer.jpg)。初始数据中有 240 张素材，其中 92 张已标注并通过复核。
 2. 点击「进入复核」，搜索 `1183`。列表只显示 [1183.png](docs/screenshots/zh-CN/filter.jpg)。点击「整批入库」，[确认框](docs/screenshots/zh-CN/archive.jpg)仍会列出全部 92 张已通过的图片。其余 148 张未标注素材不在本次入库范围内。
@@ -26,18 +28,20 @@
 
 浏览器允许本地存储时，刷新会保留操作记录。要重做示例，点击头像并选择「重置演示数据」，确认后会清除当前演示进度。
 
-## 数据生产流程与岗位协作
+## 数据生产流程
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/workflow-zh-CN-dark.svg">
   <img src="docs/diagrams/workflow-zh-CN-light.svg" width="100%" alt="素材经标注、复核后整批入库，可导出数据集或用于训练。退回的图片重新标注。">
 </picture>
 
+## 岗位协作
+
 采集人员将素材导入批次，标注人员领取图片并提交成果。复核人员可退回需要修改的图片。复核范围内的图片全部通过且视角齐全后，即可整批入库。算法工程师可直接用已入库批次创建训练快照。
 
 项目管理人员通过批次进度和标注统计跟踪交付，系统管理员通过健康页查看采集和预标任务。演示账号可以体验六个岗位的操作。
 
-## 八个工作区
+## 工作分区
 
 | 工作区 | 可以完成的操作 |
 | --- | --- |
