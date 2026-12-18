@@ -1,4 +1,4 @@
-import {h,Fragment,translate} from "../../i18n";
+import { h, Fragment, translate } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import {
   Boxes,
@@ -14,6 +14,7 @@ import { Head, Btn } from "../../components/ui";
 import { TrainingQueue, Pop } from "./trainingQueue";
 import {
   datasets,
+  refreshDatasets,
   day,
   fmt,
   profiles,
@@ -30,7 +31,11 @@ import {
 } from "../../models/trainingModel";
 import "./training.css";
 
-let session = initialState();
+import { taskImage, fileName } from "../../models/annotation";
+import { useResultNotice } from "../../components/resultActions";
+import { readLocal, writeLocal } from "../../models/importModel";
+let session =
+  readLocal<TrainingState | null>("training", null) ?? initialState();
 const defaultWeight = "部署默认权重";
 function Samples({ index, close }: { index: number; close: () => void }) {
   const b = datasets[index];
@@ -38,6 +43,8 @@ function Samples({ index, close }: { index: number; close: () => void }) {
     [large, zoom] = useState<number>();
   const total = Math.ceil(b.count / 8);
   function sample(n: number) {
+    const task = b.rows[n].task;
+    if (task) return <img style={{ width: "100%" }} src={taskImage(task)} />;
     const i = index + n,
       position = 14 + ((i * 23) % 54);
     return (
@@ -73,7 +80,11 @@ function Samples({ index, close }: { index: number; close: () => void }) {
         ).map((n) => (
           <button className="stack" key={n} onClick={() => zoom(n)}>
             {sample(n)}
-            <small>sample_{String(n + 1).padStart(3, "0")}.jpg</small>
+            <small>
+              {b.rows[n].task
+                ? fileName(b.rows[n].task!)
+                : "sample_" + String(n + 1).padStart(3, "0") + ".jpg"}
+            </small>
           </button>
         ))}
       </div>
@@ -88,7 +99,11 @@ function Samples({ index, close }: { index: number; close: () => void }) {
       </div>
       {large !== undefined && (
         <Pop
-          title={"sample_" + String(large + 1).padStart(3, "0") + ".jpg"}
+          title={
+            b.rows[large].task
+              ? fileName(b.rows[large].task!)
+              : "sample_" + String(large + 1).padStart(3, "0") + ".jpg"
+          }
           close={() => zoom(undefined)}
           wide
         >
@@ -170,6 +185,7 @@ function WeightUpload({
 }
 
 export function Training() {
+  const [datasets] = useState(refreshDatasets);
   const [q, edit] = useState(""),
     [limit, setLimit] = useState(30),
     [selected, setSelected] = useState<number[]>([]),
@@ -183,13 +199,22 @@ export function Training() {
   const [showUpload, upload] = useState(false),
     [showWeights, browse] = useState(false);
   const [state, draw] = useState(() => tick(session, Date.now())),
-    [open, setOpen] = useState(inWindow()),
-    [note, notice] = useState<{ text: string }>();
+    [open, setOpen] = useState(inWindow());
+  const { notify, message } = useResultNotice();
   const [checking, check] = useState(false),
     [busy, refresh] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const list = datasets.filter((b) =>
-    (b.name + b.tags.join(" ")+" "+translate(b.name + b.tags.join(" "))).toLowerCase().includes(q.toLowerCase().trim()),
+    (
+      b.ref +
+      " " +
+      b.name +
+      b.tags.join(" ") +
+      " " +
+      translate(b.ref + " " + b.name + b.tags.join(" "))
+    )
+      .toLowerCase()
+      .includes(q.toLowerCase().trim()),
   );
   const all = list.length > 0 && list.every((b) => selected.includes(b.i));
   const options = inventory(selected);
@@ -208,10 +233,9 @@ export function Training() {
             : !(Number.isSafeInteger(+epochs) && +epochs > 0)
               ? "请输入正整数轮数"
               : "";
-  function notify(text: string) {
-    notice({ text });
-  }
   function commit(next: TrainingState, message?: string) {
+    if (session !== next && !writeLocal("training", next))
+      message = "本地空间不足，训练进度仅在当前页面保留";
     session = next;
     draw(next);
     if (message) notify(message);
@@ -226,11 +250,6 @@ export function Training() {
     const timer = setInterval(sync, 1000);
     return () => clearInterval(timer);
   }, []);
-  useEffect(() => {
-    if (!note) return;
-    const timer = setTimeout(() => notice(undefined), 2400);
-    return () => clearTimeout(timer);
-  }, [note]);
   useEffect(() => {
     if (!busy) return;
     const timer = setTimeout(() => refresh(false), 500);
@@ -322,7 +341,7 @@ export function Training() {
                   "本地模拟服务",
                   "image_demo_v1",
                   "演示环境未加载推理权重",
-                  latest.name,
+                  latest?.name || "—",
                 ][i]
               }
             </small>
@@ -345,7 +364,7 @@ export function Training() {
       <section className="card wizard">
         <div className="between">
           <h2>① 选数据</h2>
-          <small>只列出「有已复核素材」的批次（{datasets.length} 个）</small>
+          <small>只列出已入库的批次（{datasets.length} 个）</small>
         </div>
         <div className="row">
           <input
@@ -396,7 +415,10 @@ export function Training() {
                 </label>
                 <small className="right">
                   可用 <b>{b.count}</b> 张 · {b.tags.length} 类 · 已用于{" "}
-                  {state.snapshots.filter((x) => x.ids.includes(b.i)).length}{" "}
+                  {
+                    state.snapshots.filter((x) => x.ids.includes(b.batch))
+                      .length
+                  }{" "}
                   个快照
                 </small>
                 <Btn icon={Images} size={23} on={() => preview(b.i)}>
@@ -675,11 +697,7 @@ export function Training() {
           }}
         />
       )}
-      {note && (
-        <div className="tr-toast" role="status">
-          {note.text}
-        </div>
-      )}
+      {message}
     </>
   );
 }

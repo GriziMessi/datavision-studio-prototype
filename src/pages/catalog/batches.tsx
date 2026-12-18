@@ -1,4 +1,5 @@
-import {h,Fragment,translate} from "../../i18n";
+import { paginate } from "../../components/resultActions";
+import { h, Fragment, translate } from "../../i18n";
 import { Detail, RecyclePrompt, CatalogCreate } from "./catalogPanels";
 import {
   type CatalogRow,
@@ -87,7 +88,9 @@ export function Catalog() {
   let match = groups[kind]
     .filter(
       (b) =>
-        (b.name + b.id+" "+translate(b.name + b.id)).toLowerCase().includes(q.trim().toLowerCase()) &&
+        (b.name + b.id + " " + translate(b.name + b.id))
+          .toLowerCase()
+          .includes(q.trim().toLowerCase()) &&
         (!state || b.stored === (state === 2)) &&
         (!content || !!b.num === (content === 1)),
     )
@@ -101,10 +104,7 @@ export function Catalog() {
             : 0,
     );
 
-  const count = match.length,
-    last = Math.max(0, Math.ceil(count / 50) - 1),
-    current = Math.min(p, last);
-  const list = match.slice(current * 50, current * 50 + 50);
+  const { count, current, list } = paginate(match, p, 50);
   function check(i?: number) {
     const values = i === undefined ? list.map((b) => b.i) : [i];
     const selected = values.filter((n) => ids.includes(n)).length;

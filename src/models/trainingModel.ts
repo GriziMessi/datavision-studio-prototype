@@ -1,4 +1,5 @@
-import { batches, labels } from "../mocks/catalog";
+import { getRows } from "./importModel";
+import { records } from "./production";
 
 export const fmt = (n: number) => n.toLocaleString("en-US");
 export const two = (n: number) => String(n).padStart(2, "0");
@@ -22,40 +23,34 @@ export function inWindow(t = Date.now()) {
   const h = new Date(t).getHours();
   return h >= 20 || h < 8;
 }
-const base = [
-  "barrier_fence",
-  "metal_barrier",
-  "traffic_cone_fallen",
-  "traffic_cone",
-  "person",
-  "truck_crane",
-];
-export const datasets = Array.from({ length: 106 }, (_, i) => {
-  const b = batches.find((batch) => batch.i === i + 7)!;
-  const name =
-    [
-      "演示相机-框-1-1201-1",
-      "演示相机-分割-1-1207-1",
-      "演示相机-框-1-1130",
-    ][i] || b.name;
-  const tags =
-    i === 1
-      ? ["barrier_fence", "barrier_fence_fallen"]
-      : i % 3 === 0
-        ? base
-        : i > 2 && b.seg
-          ? labels
-          : base.slice(2);
-  const count = i < 3 ? 200 : b.num;
-  const instances = tags.map((_, j) =>
-    i === 0
-      ? [420, 380, 250, 145, 100, 3][j]
-      : i === 1
-        ? [340, 125][j]
-        : Math.round((count * (1 + ((i * 7 + j * 5) % 42))) / 10),
-  );
-  return { name, tags, count, instances, i };
-});
+function available() {
+  return getRows()
+    .filter((b) => b.stored && b.done)
+    .map((b) => {
+      const rows = records(b).filter((r) => r.approved);
+      const counts = new Map<string, number>();
+      for (const row of rows)
+        for (const label of row.labels)
+          counts.set(label, (counts.get(label) || 0) + 1);
+      return {
+        name: b.name,
+        batch: b.i,
+        ref: b.id,
+        tags: [...counts.keys()],
+        instances: [...counts.values()],
+        count: rows.length,
+        rows,
+      };
+    })
+    .filter((b) => b.count && b.tags.length)
+    .sort((a, b) => Number(!!b.rows[0].task) - Number(!!a.rows[0].task))
+    .map((b, i) => ({ ...b, i }));
+}
+export let datasets = available();
+export function refreshDatasets() {
+  datasets = available();
+  return datasets;
+}
 export function inventory(ids: number[]) {
   const seen = new Map<string, number>();
   for (const i of ids) {
@@ -83,17 +78,9 @@ export function inspect(ids: number[], tags: string[]) {
   const counts = inventory(ids);
   const usable = ids.reduce((sum, i) => {
     const b = datasets[i];
-    const selected = b.tags.filter((x) => tags.includes(x)).length;
-    const instances = b.tags.reduce(
-      (n, t, j) => n + (tags.includes(t) ? b.instances[j] : 0),
-      0,
-    );
     return (
       sum +
-      Math.min(
-        instances,
-        Math.round(b.count * (selected / b.tags.length) ** 0.4),
-      )
+      b.rows.filter((row) => row.labels.some((x) => tags.includes(x))).length
     );
   }, 0);
   const val = Math.round(usable * 0.1),
@@ -118,6 +105,7 @@ export type Snapshot = {
   name: string;
   created: string;
   ids: number[];
+  sources: string[];
   tags: string[];
   split: number[];
   instances: number;
@@ -149,7 +137,8 @@ export function makeSnapshot(
     id,
     name,
     created: stamp(),
-    ids: [...ids],
+    ids: ids.map((i) => datasets[i].batch),
+    sources: ids.map((i) => datasets[i].name),
     tags: [...tags],
     split,
     instances,
@@ -168,13 +157,12 @@ function makeJob(id: number, snapshot: Snapshot, config: Config): Job {
 }
 const defaults: Config = { profile: 2, weight: "部署默认权重", epochs: 100 };
 export function initialState(): TrainingState {
+  if (!datasets.length) return { snapshots: [], jobs: [], uploads: [] };
   const snapshots = Array.from({ length: 5 }, (_, j) => {
-    const ids =
-      j === 0 ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : j === 1 ? [0, 1] : [0];
-    const name =
-      j === 0
-        ? "演示相机-框-1-1201-+演示相机-分割-1-1207+8-20261211"
-        : "dataset-demo-" + (5 - j);
+    const ids = datasets
+      .slice(0, j === 0 ? 10 : j === 1 ? 2 : 1)
+      .map((b) => b.i);
+    const name = j === 0 ? "dataset-demo-5" : "dataset-demo-" + (5 - j);
     return {
       ...makeSnapshot(5 - j, name, ids, [...inventory(ids).keys()]),
       created: "12-11 17:" + two(41 - j),

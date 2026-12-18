@@ -1,3 +1,4 @@
+import { taskImage, type Task } from "../models/annotation";
 // Store the small offline PNGs as-is. Files remain in memory until the download.
 const encode = new TextEncoder();
 const crcTable = Uint32Array.from({ length: 256 }, (_, v) => {
@@ -51,13 +52,14 @@ function zip(files: Map<string, Uint8Array>) {
 }
 
 type ReviewImage = {
+  task?: Task;
   i: number;
   name: string;
   tags: number[];
   viewpoint: string;
 };
 type Scope = { name: string; id: string; type: string; seg: boolean };
-export function reviewArchive(
+export async function reviewArchive(
   b: Scope,
   rows: ReviewImage[],
   classes: string[],
@@ -73,7 +75,15 @@ export function reviewArchive(
         id: b.id,
         type: b.type,
         classes,
-        images: rows,
+        images: rows.map((row) =>
+          row.task
+            ? {
+                ...row,
+                originalName: row.name,
+                name: "asset_" + row.task.frame + ".png",
+              }
+            : row,
+        ),
       }),
     ),
   );
@@ -81,7 +91,39 @@ export function reviewArchive(
   canvas.width = 320;
   canvas.height = 180;
   const ctx = canvas.getContext("2d")!;
-  for (const { name, i, tags } of rows) {
+  for (const { name: originalName, i, tags, task } of rows) {
+    const name = task ? "asset_" + task.frame + ".png" : originalName;
+    if (task) {
+      const img = new Image();
+      img.src = taskImage(task, false);
+      await img.decode();
+      ctx.drawImage(img, 0, 0, 320, 180);
+      const lines = task.marks.map((m) => {
+        const x = m.points.map((p) => p[0]),
+          y = m.points.map((p) => p[1]);
+        const l = Math.min(...x),
+          t = Math.min(...y),
+          w = Math.max(...x) - l,
+          h = Math.max(...y) - t;
+        const values = b.seg ? m.points.flat() : [l + w / 2, t + h / 2, w, h];
+        return [
+          m.label,
+          ...values.map((v, k) => (v / (k % 2 ? 302 : 544)).toFixed(6)),
+        ].join(" ");
+      });
+      files.set(
+        "labels/" + name.replace(".png", ".txt"),
+        encode.encode(lines.join("\n")),
+      );
+      files.set(
+        "images/" + name,
+        Uint8Array.from(atob(canvas.toDataURL().split(",")[1]), (c) =>
+          c.charCodeAt(0),
+        ),
+      );
+      continue;
+    }
+
     const left = 12 + ((i * 23) % 60);
     ctx.fillStyle = "#71825b";
     ctx.fillRect(0, 0, 320, 180);

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.0
+
+- Added a working annotation queue with box and polygon tools, drafts, image attributes and submission for review.
+- Connected imports, batch progress, review decisions, statistics, dataset exports and simulated training through shared batch data.
+- Persisted demo data in the browser and added a reset action to the account menu.
+- Updated the bilingual READMEs, guides and screenshots for the current workflows.
+
+## 1.0.2
+
+- Removed the subtitle from workspace headers and the two empty demo batches.
+- Centered the language menu beneath its selector.
+
 ## 1.0.1
 
 - Switch between Simplified Chinese and English at sign-in or in any workspace. CSV headers and device names follow the selected language.

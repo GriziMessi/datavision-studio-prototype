@@ -1,4 +1,5 @@
-import {h,translate} from "../i18n";
+import { X } from "lucide-react";
+import { h, translate } from "../i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import "./resultActions.css";
 
@@ -6,32 +7,35 @@ export function ResultDialog({
   title,
   close,
   children,
+  wide,
+  training = false,
 }: {
   title: string;
   close: () => void;
   children: ReactNode;
+  wide?: boolean;
+  training?: boolean;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const el = ref.current!;
-    el.showModal();
-    return () => el.close();
-  }, []);
   return (
-    <dialog
-      ref={ref}
-      className="resultDialog"
-      aria-label={title}
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close();
-      }}
+    <Modal
+      title={title}
+      close={close}
+      className={training ? "tr-pop" + (wide ? " wide" : "") : "resultDialog"}
     >
       <div className="column">
-        <h2>{title}</h2>
+        {training ? (
+          <div className="between">
+            <h2>{title}</h2>
+            <button aria-label="关闭" onClick={close}>
+              <X size={17} />
+            </button>
+          </div>
+        ) : (
+          <h2>{title}</h2>
+        )}
         {children}
       </div>
-    </dialog>
+    </Modal>
   );
 }
 
@@ -87,8 +91,54 @@ export function statsCSV(rows: LabelRow[], devices: string[]) {
   ];
   const csv = values
     .map((row) =>
-      row.map((v) => '"' + translate(String(v)).replaceAll('"', '""') + '"').join(","),
+      row
+        .map((v) => '"' + translate(String(v)).replaceAll('"', '""') + '"')
+        .join(","),
     )
     .join("\r\n");
   return new Blob(["\uFEFF", csv, "\r\n"], { type: "text/csv;charset=utf-8" });
+}
+export function Modal({
+  title,
+  close,
+  className,
+  children,
+}: {
+  title: string;
+  close: () => void;
+  className: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className={className}
+      aria-label={title}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      {children}
+    </dialog>
+  );
+}
+export function paginate<T>(rows: T[], page: number, size: number) {
+  const count = rows.length,
+    pages = Math.max(1, Math.ceil(count / size)),
+    last = pages - 1,
+    current = Math.min(page, last);
+  return {
+    count,
+    last,
+    current,
+    pages,
+    list: rows.slice(current * size, (current + 1) * size),
+  };
 }

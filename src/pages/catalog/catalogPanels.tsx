@@ -1,5 +1,6 @@
-import {h} from "../../i18n";
-import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Modal } from "../../components/resultActions";
+import { h } from "../../i18n";
+import { useContext, useState, type ReactNode } from "react";
 import { Pentagon, Square, Trash2, X, Plus } from "lucide-react";
 import { ctx, Btn, Seg, user } from "../../components/ui";
 import { createdAt, type CatalogRow } from "../../models/catalogStore";
@@ -17,21 +18,11 @@ export function CatalogModal({
   close: () => void;
   children: ReactNode;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const node = ref.current!;
-    node.showModal();
-    return () => node.close();
-  }, []);
   return (
-    <dialog
-      aria-label={title}
-      ref={ref}
+    <Modal
+      title={title}
+      close={close}
       className={"catModal " + (drawer ? "catDrawer" : "catPrompt")}
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) close();
-      }}
     >
       <div className="catBody">
         <header className="between">
@@ -45,7 +36,7 @@ export function CatalogModal({
         </header>
         {children}
       </div>
-    </dialog>
+    </Modal>
   );
 }
 export function Detail({

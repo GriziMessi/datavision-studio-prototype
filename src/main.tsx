@@ -1,5 +1,7 @@
-import {Language} from "./components/Language";
-import {h,Fragment,translate,useEnglish} from "./i18n";
+import { getRows } from "./models/importModel";
+import { reviewBatch } from "./models/annotation";
+import { Language } from "./components/Language";
+import { h, Fragment, translate, useEnglish } from "./i18n";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
 import {
@@ -13,7 +15,6 @@ import {
   Cpu,
   Moon,
   Sun,
-  Timer,
 } from "lucide-react";
 import { ctx, BatchSelect, batches } from "./components/ui";
 import { Account, Login, hasSession, saveSession } from "./components/account";
@@ -21,7 +22,8 @@ import { ImportPage } from "./pages/import/importPage";
 import { Catalog } from "./pages/catalog/batches";
 import { TrashPage } from "./pages/catalog/trash";
 import { Training } from "./pages/training/training";
-import { Annotate, Review } from "./pages/quality";
+import { Annotate } from "./pages/Annotate";
+import { Review } from "./pages/quality";
 import { Stats, Health } from "./pages/reports";
 import "./style.css";
 const pages = [
@@ -68,13 +70,17 @@ const defaults = [batches[0].i, 0, -1, 2, -1, 0, 0, 0];
 function read() {
   const page = Math.max(0, routes.indexOf(location.hash.split("/")[2]));
   const i = Number(location.hash.split("/")[3]);
+  const selected = getRows().find((b) => b.i === i);
   return {
     page,
     id:
-      batches.some((b) => b.i === i) ||
-      (page === 0 && Number.isSafeInteger(i) && i > batches[batches.length - 1].i)
+      selected && (page !== 3 || selected.done)
         ? i
-        : defaults[page],
+        : page === 3
+          ? reviewBatch()
+          : page === 0
+            ? (getRows()[0]?.i ?? -1)
+            : defaults[page],
   };
 }
 function App() {
@@ -98,12 +104,23 @@ function Workspace({ logout }: { logout: () => void }) {
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
   }, []);
-  const en=useEnglish();
+  const en = useEnglish();
   useEffect(() => {
-    document.title = translate(crumbs[page]) + " · " + translate("视觉数据生产工作台");
-  }, [page,en]);
-  function go(p: number, i = defaults[p]) {
-    location.hash = "/v1/" + routes[p] + (i === defaults[p] ? "" : "/" + i);
+    document.title =
+      translate(crumbs[page]) + " · " + translate("视觉数据生产工作台");
+  }, [page, en]);
+  function go(
+    p: number,
+    i = p === 3
+      ? reviewBatch()
+      : p === 0
+        ? (getRows()[0]?.i ?? -1)
+        : defaults[p],
+  ) {
+    location.hash =
+      "/v1/" +
+      routes[p] +
+      (i === defaults[p] && p !== 0 && p !== 3 ? "" : "/" + i);
   }
   let Page = pages[page],
     step = [0, -1, 2, 3][page] ?? -1;
@@ -129,7 +146,7 @@ function Workspace({ logout }: { logout: () => void }) {
               className={i === page ? "active" : ""}
             >
               <Icon size={19} strokeWidth={1.8} />
-              {en && i===1?"Batches":names[i]}
+              {en && i === 1 ? "Batches" : names[i]}
             </button>
           ))}
         </nav>
@@ -157,10 +174,6 @@ function Workspace({ logout }: { logout: () => void }) {
                 <>
                   批次
                   <BatchSelect all />
-                  <span className="chip green">
-                    <Timer size={13} />
-                    未领取租约
-                  </span>
                 </>
               )}
               {page === 3 && <BatchSelect />}
@@ -169,7 +182,8 @@ function Workspace({ logout }: { logout: () => void }) {
                   <option>全部批次</option>
                 </select>
               )}
-              <Language/><button
+              <Language />
+              <button
                 className="moon"
                 title="切换主题"
                 onClick={() => theme(!dark)}

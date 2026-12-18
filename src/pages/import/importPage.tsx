@@ -1,15 +1,14 @@
-import {h,Fragment,translate} from "../../i18n";
+import { createRow, moveToTrash } from "../../models/catalogStore";
+import { h, Fragment, translate } from "../../i18n";
 import { useContext, useEffect, useRef, useState } from "react";
 import { CloudUpload, ListChecks, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { ctx, Head, Btn, Empty, Find, Seg } from "../../components/ui";
 import {
-  addRow,
   appendAttributes,
   getRows,
   ingest,
   parseTags,
   presets,
-  removeRows,
   views,
   type Item,
 } from "../../models/importModel";
@@ -118,7 +117,7 @@ function ConfirmMove({
         {names.length === 1
           ? "「" + names[0] + "」"
           : "已选 " + names.length + " 个批次"}{" "}
-        将从本页的模拟列表中移除。仅影响本地演示，重新加载页面即可还原。
+        将移入回收站，30 天内可恢复。
       </p>
       <div className="row">
         <Btn on={close}>取消</Btn>
@@ -144,7 +143,9 @@ export function ImportPage() {
   const [limit, showCount] = useState(50);
   const b = rows.find((x) => x.i === id) ?? rows[0];
   const list = rows.filter((x) =>
-    (x.name + " " + x.id+" "+translate(x.name + " " + x.id)).toLowerCase().includes(q.trim().toLowerCase()),
+    (x.name + " " + x.id + " " + translate(x.name + " " + x.id))
+      .toLowerCase()
+      .includes(q.trim().toLowerCase()),
   );
   const typed = parseTags(tags),
     effective = typed.length ? typed : b?.names || [];
@@ -183,7 +184,7 @@ export function ImportPage() {
     else go(0, i);
   };
   function create(name: string, seg: boolean, names: string[]) {
-    const row = addRow(name, seg, names);
+    const row = createRow(name, seg, names);
     update(getRows());
     search("");
     manage(false);
@@ -196,10 +197,11 @@ export function ImportPage() {
     notify("已创建并选中「" + name + "」");
   }
   function remove() {
-    const next = removeRows(moving);
+    moveToTrash(moving);
+    const next = getRows();
     if (b && moving.includes(b.i)) go(0, next[0]?.i ?? 0);
     update(next);
-    notify("已从本地列表移除 " + moving.length + " 个批次");
+    notify("已移入回收站 " + moving.length + " 个批次");
     confirm([]);
     check([]);
     manage(false);

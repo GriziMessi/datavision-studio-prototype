@@ -1,6 +1,6 @@
-import {h,Fragment} from "../../i18n";
-import { ArrowUpToLine, Clock3, Play, X } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { h, Fragment } from "../../i18n";
+import { ArrowUpToLine, Clock3, Play } from "lucide-react";
+import { useState } from "react";
 import { Btn } from "../../components/ui";
 import {
   type TrainingState,
@@ -11,47 +11,11 @@ import {
   tick,
   profiles,
   fmt,
-  datasets,
 } from "../../models/trainingModel";
 
-export function Pop({
-  title,
-  close,
-  children,
-  wide = false,
-}: {
-  title: string;
-  close: () => void;
-  children: ReactNode;
-  wide?: boolean;
-}) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current!;
-    dialog.showModal();
-    return () => dialog.close();
-  }, []);
-  return (
-    <dialog
-      aria-label={title}
-      ref={ref}
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === ref.current) close();
-      }}
-      className={"tr-pop" + (wide ? " wide" : "")}
-    >
-      <div className="column">
-        <div className="between">
-          <h2>{title}</h2>
-          <button aria-label="关闭" onClick={close}>
-            <X size={17} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </dialog>
-  );
+import { ResultDialog } from "../../components/resultActions";
+export function Pop(props: Parameters<typeof ResultDialog>[0]) {
+  return <ResultDialog training {...props} />;
 }
 type Props = {
   state: TrainingState;
@@ -149,9 +113,9 @@ function SnapshotInfo({
       </div>
       <details>
         <summary>来源批次（{snap.ids.length}）</summary>
-        {snap.ids.map((i) => (
+        {snap.ids.map((i, k) => (
           <p className="hint" key={i}>
-            {datasets[i].name}
+            {snap.sources[k]}
           </p>
         ))}
       </details>

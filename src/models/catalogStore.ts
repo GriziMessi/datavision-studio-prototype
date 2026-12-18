@@ -1,14 +1,25 @@
-import { batches, labels } from "../mocks/catalog";
-import { addRow, getRows, removeRows } from "./importModel";
+import { labels } from "../mocks/catalog";
+import {
+  addRow,
+  getRows,
+  removeRows,
+  readLocal,
+  writeLocal,
+  persistRows,
+} from "./importModel";
 
 export type CatalogRow = ReturnType<typeof getRows>[number];
 export type TrashRecord = Pick<
   CatalogRow,
   "i" | "id" | "name" | "num" | "done" | "stored"
 > & { deleted: string; expires: string; days: number; reason: string };
-const removed = new Map<number, CatalogRow>();
-const created = new Map<number, string>();
-const storedIds = new Set(batches.filter((b) => b.stored).map((b) => b.i));
+const removed = readLocal("removed", new Map<number, CatalogRow>());
+const created = readLocal("created", new Map<number, string>());
+const storedIds = new Set(
+  getRows()
+    .filter((b) => b.stored)
+    .map((b) => b.i),
+);
 const reason = "批次中心移入回收站";
 const stamp = (d: Date) => d.toLocaleString("zh-CN", { hour12: false });
 let trash: TrashRecord[] = [
@@ -41,7 +52,21 @@ let trash: TrashRecord[] = [
     reason,
   };
 });
-export const getTrash = () => trash.slice();
+trash = readLocal("trash", trash);
+function persist() {
+  persistRows();
+  writeLocal("trash", trash);
+  writeLocal("removed", removed);
+  writeLocal("created", created);
+}
+export const getTrash = () =>
+  trash.map((row) => ({
+    ...row,
+    days: Math.max(
+      0,
+      Math.ceil((new Date(row.expires).getTime() - Date.now()) / 86400000),
+    ),
+  }));
 export const getCatalog = () => getRows();
 export function createdAt(b: CatalogRow) {
   return (
@@ -55,13 +80,16 @@ export function createdAt(b: CatalogRow) {
 export function createRow(name: string, seg: boolean, tags: string[]) {
   const row = addRow(name, seg, tags);
   created.set(row.i, stamp(new Date()));
+  persist();
   return row;
 }
 export const isStored = (id: number) => storedIds.has(id);
 export function markStored(id: number) {
   const b = getRows().find((b) => b.i === id);
   if (!b?.done || removed.has(id)) return;
+  if (b.stored) return;
   b.stored = true;
+  persistRows();
   storedIds.add(id);
 }
 export function moveToTrash(ids: number[]) {
@@ -87,17 +115,19 @@ export function moveToTrash(ids: number[]) {
     });
   }
   removeRows(chosen.map((b) => b.i));
+  persist();
   return chosen.length;
 }
 export function restoreRows(ids: number[]) {
   const selected = new Set(ids);
-  const chosen = trash.filter((b) => selected.has(b.i) && b.days > 0);
+  const chosen = getTrash().filter((b) => selected.has(b.i) && b.days > 0);
   for (const record of chosen) {
     const old = removed.get(record.i);
     if (old) {
       // Keep the original ID, attributes, activity and review link intact.
       Object.assign(addRow(old.name, old.seg, old.names), old);
       removed.delete(record.i);
+      if (old.stored) storedIds.add(old.i);
     } else {
       const row = addRow(
         record.name,
@@ -113,6 +143,7 @@ export function restoreRows(ids: number[]) {
       created.set(row.i, record.deleted);
     }
   }
-  trash = trash.filter((b) => !chosen.includes(b));
+  trash = trash.filter((b) => !chosen.some((item) => item.i === b.i));
+  persist();
   return chosen.length;
 }

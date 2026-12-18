@@ -1,10 +1,11 @@
-import {h} from "../i18n";
-import { useState, createContext, useContext, type ReactNode } from "react";
-import { Search, Inbox, RefreshCw, type LucideIcon } from "lucide-react";
+import { getRows } from "../models/importModel";
+import { h } from "../i18n";
+import { createContext, useContext, type ReactNode } from "react";
+import { Search, Inbox, type LucideIcon } from "lucide-react";
 export const ctx = createContext({
   page: 0,
   id: 0,
-  go: (page: number, id?: number) => {},
+  go: (_page: number, _id?: number) => {},
 });
 import { batches, labels, user } from "../mocks/catalog";
 export { batches, labels, user };
@@ -37,27 +38,6 @@ export function Btn({
       {I && <I size={size} />}
       {children}
     </button>
-  );
-}
-export function Refresh({
-  text = "刷新",
-  cls = "",
-}: {
-  text?: string;
-  cls?: string;
-}) {
-  let [busy, set] = useState(false);
-  return (
-    <Btn
-      icon={RefreshCw}
-      on={() => {
-        set(true);
-        setTimeout(() => set(false), 550);
-      }}
-      cls={cls + (busy ? " spin" : "")}
-    >
-      {text}
-    </Btn>
   );
 }
 export function Head({
@@ -173,23 +153,9 @@ export function Seg({
     </div>
   );
 }
-export function Viewpoint({ anno = false }) {
-  let [v, set] = useState(0);
-  let names = [anno ? "未配置" : "不配置", "无人机", "摄像头", "手机"];
-  return (
-    <div className="stack">
-      <b>
-        视角　
-        <small>{anno ? "提交前必须选择，否则不能提交" : "图片级属性"}</small>
-      </b>
-      {anno && <small>当前视角：{names[v]}</small>}
-      <Seg list={names} index={v} set={set} />
-    </div>
-  );
-}
 export function BatchSelect({ all = false }) {
   let { page, id, go } = useContext(ctx);
-  const choices = batches.filter((b) => all || b.done);
+  const choices = getRows().filter((b) => all || b.done);
   const offset = all ? 1 : 0;
   return (
     <Select

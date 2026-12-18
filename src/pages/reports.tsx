@@ -1,5 +1,6 @@
-import {h,Fragment} from "../i18n";
-import { useState, useEffect } from "react";
+import { taskImage } from "../models/annotation";
+import { h, Fragment } from "../i18n";
+import { useState, useEffect, useMemo } from "react";
 import { getTrash } from "../models/catalogStore";
 import {
   download,
@@ -7,7 +8,7 @@ import {
   statsCSV,
   useResultNotice,
 } from "../components/resultActions";
-import { Head, Refresh, Btn, Find, Seg, labels } from "../components/ui";
+import { Head, Btn, Find, Seg } from "../components/ui";
 import {
   Download,
   CircleAlert,
@@ -19,48 +20,34 @@ import {
   Server,
   RefreshCw,
 } from "lucide-react";
-const devices = ["摄像头", "无人机", "手机"],
-  names = [
-    "barrier_fence",
-    "metal_barrier",
-    "traffic_cone_fallen",
-    "traffic_cone",
-    "person",
-    "truck_crane",
-    ...labels,
-  ];
-const fmt = (n: number) => n.toLocaleString("en-US");
-const stats = Array.from({ length: 62 }, (_, i) => {
-  let d = Math.floor(i / 21),
-    j = i % 21;
-  let count =
-    d === 0
-      ? [52000, 25000, 12000, ...Array(17).fill(2300), 4900][j]
-      : d === 1
-        ? [14000, ...Array(18).fill(680), 900, 763][j]
-        : 34;
-  return {
-    name: names[j % names.length] + (j >= 12 ? "_demo" : ""),
-    d,
-    type: j % 4 === 3 ? 2 : 1,
-    count,
-    images: Math.min(count, (i * 173 + 1602) % 2100),
-  };
-});
+import { summary, devices } from "../models/production";
+import { fmt } from "../models/trainingModel";
 export function Stats() {
   const { notify, message } = useResultNotice();
-  const [sample, showSample] = useState<(typeof stats)[number] | null>(null);
+  const [revision, refresh] = useState(0);
+  const {
+    totals,
+    images,
+    instances,
+    pending,
+    done,
+    total,
+    details,
+    rate: percent,
+  } = useMemo(() => summary(), [revision]);
+  const [sample, showSample] = useState<(typeof details)[number] | null>(null);
   const [image, showImage] = useState(1);
   let [device, choose] = useState(0),
     [type, set] = useState(0),
     [word, search] = useState(""),
     [sort, order] = useState(1);
-  let list = stats
+  const example = sample?.examples[image - 1];
+  let list = details
     .filter(
       (x) =>
         (!device || device === x.d + 1) &&
         (!type || x.type === type) &&
-        x.name.includes(word.toLowerCase().trim()),
+        x.name.toLowerCase().includes(word.toLowerCase().trim()),
     )
     .sort(
       (a, b) =>
@@ -93,15 +80,22 @@ export function Stats() {
         title="标注成果统计"
         sub="按端（无人机 / 手机 / 摄像头）汇总数据总量、已标注数量，并统计各端标签的实例标注成果"
       >
-        <Refresh text="刷新数据" />
+        <Btn
+          icon={RefreshCw}
+          on={() => {
+            refresh(revision + 1);
+            notify("刷新数据");
+          }}
+        >
+          刷新数据
+        </Btn>
         <Btn cls="primary" icon={Download} on={exportCSV}>
           导出 CSV
         </Btn>
       </Head>
       <div className="row notice">
         <CircleAlert size={16} />
-        统计基线由管理员手工配置，回收站中的批次不会自动从基线扣除。
-        当前回收站中有 {getTrash().length} 个批次。
+        仅统计当前批次中心内的素材。 当前回收站中有 {getTrash().length} 个批次。
       </div>
       <div className="grid4 stats">
         {["数据总量", "已标注数量", "整体标注率", "标签实例总数"].map(
@@ -117,19 +111,31 @@ export function Stats() {
             >
               <span className="dot">{x}</span>
               <strong>
-                {["152,000", "6,872", "4.5%", "161,583"][i]}
+                {
+                  [
+                    fmt(total),
+                    fmt(done),
+                    percent(done, total),
+                    fmt(instances.reduce((a, b) => a + b, 0)),
+                  ][i]
+                }
                 {i !== 2 && <small> {i === 3 ? "个" : "张"}</small>}
               </strong>
               <p>
                 {
                   [
-                    "已导入图像 / 视频抽帧合计",
+                    <>已导入图像 · 未配置 {totals[3]} 张</>,
                     <>
-                      审核通过 <b className="green">6,872 张</b> · 待审核 0 张
+                      审核通过 <b className="green">{fmt(done - pending)} 张</b>{" "}
+                      · 待审核 {pending} 张
                     </>,
-                    "最高 摄像头 6.3% · 最低 手机 2.4%",
+                    <>未标注 {fmt(total - done)} 张</>,
                     <>
-                      覆盖 <b className="green">21</b> 个标签项
+                      覆盖{" "}
+                      <b className="green">
+                        {new Set(details.map((x) => x.name)).size}
+                      </b>{" "}
+                      个标签项
                     </>,
                   ][i]
                 }
@@ -141,7 +147,7 @@ export function Stats() {
       <div className="grid3 devices">
         {[Camera, Plane, Smartphone].map((Icon, i) => {
           let c = ["#0d9c89", "#2563eb", "#f59e0b"][i],
-            rate = ["6.3%", "3.5%", "2.4%"][i];
+            rate = percent(images[i], totals[i]);
           return (
             <button
               key={i}
@@ -155,7 +161,7 @@ export function Stats() {
                 <b>{devices[i]}</b>
               </div>
               <strong>
-                {["133,000", "27,903", "680"][i]} <small>标签实例（个）</small>
+                {fmt(instances[i])} <small>标签实例（个）</small>
               </strong>
               <div className="bar">
                 <i style={{ width: rate, background: c }} />
@@ -163,8 +169,7 @@ export function Stats() {
               <div className="between">
                 标注进度 {rate}
                 <span>
-                  素材 <b>{["64,000", "68,000", "20,000"][i]}</b> 张 · 已标注{" "}
-                  {["4,000", "2,400", "472"][i]} 张
+                  素材 <b>{fmt(totals[i])}</b> 张 · 已标注 {fmt(images[i])} 张
                 </span>
               </div>
             </button>
@@ -180,7 +185,11 @@ export function Stats() {
         </div>
         <small>每个标签的实例数、覆盖图片数与标注类型</small>
         <div className="row">
-          <Seg list={["全部端", ...devices]} index={device} set={choose} />
+          <Seg
+            list={["全部端", ...devices.slice(0, 3)]}
+            index={device}
+            set={choose}
+          />
           <Find
             width={220}
             placeholder="搜索标签名称 / 英文名"
@@ -266,28 +275,32 @@ export function Stats() {
               示意图　{image} / {sample.images}
             </small>
           </div>
-          <div
-            className="scene"
-            style={{ backgroundPosition: image * 19 + "% center" }}
-          >
+          {example ? (
+            <img style={{ width: "100%" }} src={taskImage(example)} />
+          ) : (
             <div
-              className="road"
-              style={{
-                left: 12 + ((image * 23) % 60) + "%",
-                transform: "rotate(" + ((image % 3) * 8 - 7) + "deg)",
-              }}
-            />
-            <span
-              style={{
-                left: 14 + ((image * 23) % 60) + "%",
-                top: (image % 3) * 12 + 20 + "%",
-                borderRadius: sample.type === 2 ? "50%" : "0",
-                background: sample.type === 2 ? "#2895dd88" : "#0009",
-              }}
+              className="scene"
+              style={{ backgroundPosition: image * 19 + "% center" }}
             >
-              {sample.name}
-            </span>
-          </div>
+              <div
+                className="road"
+                style={{
+                  left: 12 + ((image * 23) % 60) + "%",
+                  transform: "rotate(" + ((image % 3) * 8 - 7) + "deg)",
+                }}
+              />
+              <span
+                style={{
+                  left: 14 + ((image * 23) % 60) + "%",
+                  top: (image % 3) * 12 + 20 + "%",
+                  borderRadius: sample.type === 2 ? "50%" : "0",
+                  background: sample.type === 2 ? "#2895dd88" : "#0009",
+                }}
+              >
+                {sample.name}
+              </span>
+            </div>
+          )}
           <div className="row">
             <Btn on={() => showImage(image - 1)} disabled={image <= 1}>
               上一张
@@ -403,9 +416,7 @@ export function Health() {
             ),
           ].map((x, i) => (
             <div className="ell" key={i}>
-              <code style={{ color: "var(--bad)" }}>
-                {i ? 39 : "796"}　
-              </code>
+              <code style={{ color: "var(--bad)" }}>{i ? 39 : "796"}　</code>
               {x}
             </div>
           ))}

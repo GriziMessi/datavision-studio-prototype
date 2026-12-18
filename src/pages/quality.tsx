@@ -1,16 +1,29 @@
-import {h,Fragment} from "../i18n";
-import { useState, useEffect, useContext } from "react";
+import { getRows } from "../models/importModel";
+import {
+  colors,
+  base,
+  data as queue,
+  saveTasks,
+  views,
+  taskImage,
+  seedTags,
+  batchLabels,
+  fileName,
+  type Task,
+} from "../models/annotation";
+import { h, Fragment, useEnglish } from "../i18n";
+import { useRef, useState, useEffect, useContext } from "react";
 import { getTrash, isStored, markStored } from "../models/catalogStore";
-import { download, ResultDialog, useResultNotice } from "../components/resultActions";
+import {
+  download,
+  paginate,
+  ResultDialog,
+  useResultNotice,
+} from "../components/resultActions";
 import { reviewArchive } from "../utils/reviewArchive";
 import {
-  CloudDownload,
-  Save,
-  ShieldCheck,
-  SkipForward,
-  CircleCheck,
-  ListChecks,
   Check,
+  RefreshCw,
   Undo2,
   PackageCheck,
   Download,
@@ -20,150 +33,8 @@ import {
   ArrowDown,
   X,
 } from "lucide-react";
-import {
-  ctx,
-  Head,
-  Btn,
-  Refresh,
-  Empty,
-  Viewpoint,
-  Select,
-  Find,
-  batches,
-  labels,
-} from "../components/ui";
-export function Annotate() {
-  let [note, set] = useState(true);
-  function empty() {
-    set(true);
-    setTimeout(() => set(false), 3500);
-  }
-  return (
-    <>
-      <Head
-        title="标注工作区"
-        sub="按批次领取 15 张为一组，逐图完成全量标注并提交人工审阅；队列里的图片只属于当前账号。"
-      >
-        <Btn icon={CloudDownload} on={empty}>
-          领取 15 张
-        </Btn>
-        <Btn disabled icon={Save} title="当前没有可保存的标注">
-          保存草稿
-        </Btn>
-        <Btn
-          disabled
-          cls="primary"
-          icon={ShieldCheck}
-          title="当前没有可提交的图片"
-        >
-          提交审阅
-        </Btn>
-        <Btn disabled icon={SkipForward} title="当前没有可跳过的图片">
-          跳过（无目标）
-        </Btn>
-      </Head>
-      <div className="row progress">
-        <div className="bar" style={{ flex: 1 }} />
-        <span>
-          本次已提交 <b>0</b> 张 · 队列剩余 <b>0</b> 张
-        </span>
-        <span className="chip green">● 已同步</span>
-      </div>
-      {note && (
-        <div className="row toast">
-          <CircleCheck size={23} />
-          当前没有可领取的未标注图片
-        </div>
-      )}
-      <div className="anno">
-        <aside className="panel">
-          <div className="between">
-            <div>
-              <h3>待处理队列</h3>
-              <small>0 张 · 第 0 张</small>
-            </div>
-            <Refresh text="" cls="sm" />
-          </div>
-          <Empty
-            icon={ListChecks}
-            title="队列为空"
-            sub="点击「领取 15 张」开始。"
-          />
-          <div style={{ padding: 8 }}>
-            <Btn cls="sm" icon={CloudDownload} on={empty}>
-              再领取 15 张
-            </Btn>
-          </div>
-        </aside>
-        <div className="panel">
-          <Empty
-            icon={ListChecks}
-            title="当前没有待标注图片"
-            sub="队列已清空，可以联系导入员补充数据，或稍后再领取。"
-          >
-            <Btn cls="primary" icon={CloudDownload} on={empty}>
-              领取 15 张
-            </Btn>
-          </Empty>
-        </div>
-        <aside className="panel inspector">
-          <section>
-            <h3>当前图片</h3>
-            <div className="stack">
-              {["文件名", "批次", "来源", "版本"].map((x, i) => (
-                <div key={i} className="between">
-                  {x}
-                  <span>{i === 3 ? "v0" : "—"}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-          <section>
-            <h3>批次标签</h3>
-            <div>
-              <span className="chip">
-                <span style={{ color: "#a78bfa" }}>●</span> object
-              </span>
-            </div>
-            <small>选中标注后切换标签会立即改标；新画的框使用当前标签。</small>
-          </section>
-          <section>
-            <h3>标注清单</h3>
-            <small>暂无标注。无目标的图片应直接提交审阅。</small>
-          </section>
-          <section>
-            <h3>
-              图片属性 <span className="chip green">已同步</span>
-            </h3>
-            <Viewpoint anno />
-            <label className="stack">
-              图片标签　逗号分隔，可多选
-              <input placeholder="例如：车辆,人员" />
-            </label>
-          </section>
-          <section>
-            <h3>快捷键</h3>
-            {[
-              "1 2 3　切换工具",
-              "← →　上一张 / 下一张",
-              "Del　删除选中标注",
-              "Ctrl + Z　撤销 · Ctrl + Shift + Z 重做",
-              "Ctrl + S　保存草稿",
-              "Ctrl + ↵　提交审阅",
-              "S　跳过（无目标）",
-              "Esc　取消当前绘制",
-            ].map((x) => (
-              <div key={x}>
-                <kbd>{x.split("　")[0]}</kbd> {x.split("　")[1]}
-              </div>
-            ))}
-          </section>
-        </aside>
-      </div>
-    </>
-  );
-}
-function Scene({ i }: { i: number }) {
+import { ctx, Head, Btn, Select, Find } from "../components/ui";
+function Scene({ i, labels }: { i: number; labels: string[] }) {
   return (
     <div className="scene" style={{ backgroundPosition: i * 19 + "% center" }}>
       <div
@@ -186,7 +57,17 @@ function Scene({ i }: { i: number }) {
 }
 export function Review() {
   const { id } = useContext(ctx);
-  return <ReviewGrid key={id} id={id} />;
+  const en = useEnglish();
+  const row =
+    getRows().find((b) => b.i === id && b.done) ??
+    getRows().find((b) => b.done);
+  return row ? (
+    <ReviewGrid key={row.i} id={row.i} />
+  ) : (
+    <div className="panel">
+      {en ? "No reviewable images" : "当前没有待复核图片"}
+    </div>
+  );
 }
 const day = (date: Date) =>
   [
@@ -199,8 +80,15 @@ function ReviewGrid({ id }: { id: number }) {
   const [stored, setStored] = useState(() => isStored(id));
   const [confirming, confirmStore] = useState(false);
   const { notify, message } = useResultNotice();
-  let b = batches.find((batch) => batch.i === id)!,
-    n = b.done,
+  const [, render] = useState(0);
+  const submitted = queue
+    .filter((r) => r.batch === id && (r.status === 1 || r.returned))
+    .sort((a, b) => (b.submitted || 0) - (a.submitted || 0));
+  const original = base.get(id) ?? 0;
+  const returned = submitted.filter((r) => r.returned).length;
+  let b = getRows().find((batch) => batch.i === id)!,
+    labels = batchLabels(b),
+    n = original + submitted.length,
     [fold, toggle] = useState(false),
     [status, setStatus] = useState(0),
     [q, search] = useState(""),
@@ -211,32 +99,58 @@ function ReviewGrid({ id }: { id: number }) {
     [p, page] = useState(0),
     [ids, check] = useState<number[]>([]),
     [view, preview] = useState<number | null>(null);
-  let data = Array.from({ length: n }, (_, i) => ({
-    i,
-    viewpoint: "无人机",
-    approved: true,
-    name: 1183 - i + ".png",
-    date:
-      "2026-12-" +
-      Math.max(1, 11 - Math.floor(i / 20))
-        .toString()
-        .padStart(2, "0"),
-    tags:
-      n === 92
-        ? [
-            ...(i < 76 ? [2] : []),
-            ...(i >= 70 ? [4] : []),
-            ...(i % 12 === 0 ? [3] : []),
-            ...(i % 8 === 4 ? [5] : []),
-          ]
-        : [2 + (i % 4), ...(i % 5 ? [2] : [])].filter(
-            (x, j, a) => a.indexOf(x) === j,
-          ),
-  }));
+  let data = [
+    ...submitted.map((r, i) => ({
+      i,
+      task: r as Task | undefined,
+      approved: !!r.approved,
+      viewpoint: views[r.view],
+      name: fileName(r),
+      date: day(new Date(r.submitted || Date.now())),
+      tags: r.marks.map((m) => m.label),
+    })),
+    ...Array.from({ length: original }, (_, i) => ({
+      task: undefined as Task | undefined,
+      i: i + submitted.length,
+      viewpoint: "无人机",
+      approved: true,
+      name: 1183 - i + ".png",
+      date:
+        "2026-12-" +
+        Math.max(1, 11 - Math.floor(i / 20))
+          .toString()
+          .padStart(2, "0"),
+      tags: seedTags(b, i),
+    })),
+  ];
+  const state = (x: (typeof data)[number]) =>
+    x.task?.returned ? 4 : x.approved ? (stored ? 3 : 2) : 1;
+  const eligible = (rows: typeof data) => rows.filter((x) => state(x) === 1);
+  function decide(rows: typeof data, ok: boolean) {
+    const chosen = eligible(rows).map((x) => x.task!);
+    if (!chosen.length || removed || stored) return;
+    saveTasks(
+      queue.map((r) =>
+        chosen.includes(r)
+          ? { ...r, status: ok ? 1 : 0, approved: ok, returned: !ok }
+          : r,
+      ),
+    );
+    render((x) => x + 1);
+    reset();
+    setStatus(0);
+    notify(ok ? "已通过" : "已退回");
+  }
+  const byView = views
+    .slice(1)
+    .map((v) => data.filter((x) => x.viewpoint === v).length);
   let sort = filters[4],
     filtered = data
       .filter(
         (x) =>
+          (!status || state(x) === status) &&
+          (!filters[1] || x.viewpoint === views[filters[1]]) &&
+          (!filters[2] || !!x.task) &&
           x.name.includes(q.trim()) &&
           (!filters[3] || x.tags.includes(filters[3] - 1)) &&
           (!start || start <= x.date) &&
@@ -249,23 +163,16 @@ function ReviewGrid({ id }: { id: number }) {
             ? a.date.localeCompare(b.date)
             : sort === 3
               ? a.tags.length - b.tags.length
-              : a.i - b.i,
+              : sort === 5
+                ? state(a) - state(b)
+                : a.i - b.i,
       );
   if (!asc) filtered.reverse();
-  let total = filtered.length,
-    pages = Math.max(1, Math.ceil(total / 15)),
-    list = filtered.slice(p * 15, p * 15 + 15),
-    all = list.length > 0 && list.every((x) => ids.includes(x.i)),
-    counts = labels.map(
-      (_, j) => data.filter((x) => x.tags.includes(j)).length,
+  const { count: total, pages, list } = paginate(filtered, p, 15);
+  const all = list.length > 0 && list.every((x) => ids.includes(x.i)),
+    counts = labels.map((_, j) =>
+      data.reduce((sum, x) => sum + x.tags.filter((v) => v === j).length, 0),
     );
-  useEffect(() => {
-    function key(e: KeyboardEvent) {
-      if (e.key === "Escape") preview(null);
-    }
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, []);
   function reset() {
     page(0);
     check([]);
@@ -281,22 +188,28 @@ function ReviewGrid({ id }: { id: number }) {
     from(day(now));
     reset();
   }
-  const pending = data.filter((row) => !row.approved).length;
+  const pending = eligible(data).length;
+  const selected = eligible(list.filter((x) => ids.includes(x.i)));
   const missing = data.filter((row) => !row.viewpoint).length;
   function storeBatch() {
     confirmStore(false);
-    if (!n || pending || missing || stored || removed) return;
-    markStored(id);
+    if (!n || pending || returned || missing || stored || removed) return;
+    saveTasks(
+      queue.map((r) =>
+        r.batch === id && r.approved ? { ...r, archived: true } : r,
+      ),
+    );
+    if (!isStored(id)) markStored(id);
     if (!isStored(id)) return notify("当前批次不可入库，请重新选择批次。");
     setStored(true);
     setStatus(status === 2 ? 3 : status);
     reset();
     notify("整批入库完成，共 " + n + " 张图片，可导出 " + b.type + " 数据集。");
   }
-  function exportBatch() {
+  async function exportBatch() {
     if (!stored || !n || removed) return;
     try {
-      download("dataset.zip", reviewArchive(b, data, labels));
+      download("dataset.zip", await reviewArchive(b, data, labels));
       notify("已生成 " + b.type + " 演示数据包，共 " + n + " 张示意图片。");
     } catch {
       notify("生成数据包失败，请重试。");
@@ -308,17 +221,29 @@ function ReviewGrid({ id }: { id: number }) {
         title="批量复核"
         sub="按批次实时复核：通过/退回后立即更新，每页 15 张；全部决定并补齐视角后才能整批入库，入库后才能导出。"
       >
-        <Btn disabled title="当前批次没有待复核图片" icon={Check} cls="green">
+        <Btn
+          disabled={removed || stored || !pending}
+          on={() => decide(data, true)}
+          icon={Check}
+          cls="green"
+        >
           通过全部待复核
         </Btn>
-        <Btn disabled title="当前批次没有待复核图片" icon={Undo2} cls="bad">
+        <Btn
+          disabled={removed || stored || !pending}
+          on={() => decide(data, false)}
+          icon={Undo2}
+          cls="bad"
+        >
           退回全部待复核
         </Btn>
         <Btn
           icon={PackageCheck}
           cls="green"
           on={() => confirmStore(true)}
-          disabled={removed || stored || !n || !!pending || !!missing}
+          disabled={
+            removed || stored || !n || !!pending || !!returned || !!missing
+          }
           title={
             removed
               ? "批次已移入回收站"
@@ -326,7 +251,7 @@ function ReviewGrid({ id }: { id: number }) {
                 ? "当前批次已入库"
                 : !n
                   ? "暂无可入库图片"
-                  : pending
+                  : pending || returned
                     ? "请先完成复核"
                     : missing
                       ? "请先补齐图片视角"
@@ -363,9 +288,9 @@ function ReviewGrid({ id }: { id: number }) {
             <h2>{b.name}</h2>
             <div className="row">
               <span className="chip blue">{b.type}</span>
-              <span className="chip">标签 6 类</span>
+              <span className="chip">标签 {labels.length} 类</span>
               <span className="chip green">
-                已决定 {n - pending} / {n}
+                已决定 {n - pending - returned} / {n}
               </span>
               {stored && <span className="chip green">已入库 {n} 张</span>}
               <button onClick={() => toggle(!fold)}>
@@ -387,7 +312,7 @@ function ReviewGrid({ id }: { id: number }) {
                       n,
                       counts.reduce((a, c) => a + c, 0),
                       pending,
-                      n - pending,
+                      n - pending - returned,
                     ][i]
                   }
                 </strong>
@@ -412,7 +337,13 @@ function ReviewGrid({ id }: { id: number }) {
             </div>
             <div className="row">
               来源　<span className="chip">普通图片 {n}</span>　视角　
-              <span className="chip">无人机 {n}</span>
+              {byView.map((c, i) =>
+                c ? (
+                  <span className="chip" key={i}>
+                    {views[i + 1]} {c}
+                  </span>
+                ) : null,
+              )}
             </div>
           </div>
         )}
@@ -421,7 +352,7 @@ function ReviewGrid({ id }: { id: number }) {
         <div className="row">
           状态　
           {["全部", "待复核", "已通过", "已入库", "已退回"].map((x, i) => {
-            let count = !i || i === (stored ? 3 : 2) ? n : 0;
+            let count = i ? data.filter((x) => state(x) === i).length : n;
             return (
               <button
                 disabled={!count}
@@ -459,8 +390,8 @@ function ReviewGrid({ id }: { id: number }) {
                   "全部",
                   ...[
                     ["普通图片（" + n + "）"],
-                    ["无人机（" + n + "）"],
-                    [],
+                    byView.map((c, i) => views[i + 1] + " (" + c + ")"),
+                    ["v1_demo02"],
                     labels.map((x, i) => x + "（" + counts[i] + "）"),
                   ][i],
                 ]}
@@ -535,14 +466,24 @@ function ReviewGrid({ id }: { id: number }) {
         />
         <b>全选本页</b>
         <small>
-          已选 <b>{ids.length}</b> · 本页待复核 <b>0</b> · 第 {p + 1} / {pages}{" "}
-          页（{total} 张）
+          已选 <b>{ids.length}</b> · 本页待复核 <b>{eligible(list).length}</b> ·
+          第 {p + 1} / {pages} 页（{total} 张）
         </small>
         <div className="right row">
-          <Btn disabled title="没有选中的待复核图片" icon={Check} cls="green">
+          <Btn
+            disabled={removed || stored || !selected.length}
+            on={() => decide(selected, true)}
+            icon={Check}
+            cls="green"
+          >
             通过选中
           </Btn>
-          <Btn disabled title="没有选中的待复核图片" icon={Undo2} cls="bad">
+          <Btn
+            disabled={removed || stored || !selected.length}
+            on={() => decide(selected, false)}
+            icon={Undo2}
+            cls="bad"
+          >
             退回选中
           </Btn>
           　<Btn disabled={!p} on={() => move(p - 1)} icon={ChevronLeft} />
@@ -551,20 +492,43 @@ function ReviewGrid({ id }: { id: number }) {
             on={() => move(p + 1)}
             icon={ChevronRight}
           />
-          <Refresh />
+          <Btn
+            icon={RefreshCw}
+            title="刷新"
+            on={() => {
+              reset();
+              render((x) => x + 1);
+              notify("刷新数据");
+            }}
+          />
         </div>
       </div>
       <section className="review">
-        {list.map(({ name, i, tags, date }, j) => (
+        {list.map(({ name, i, tags, date, task, approved, viewpoint }, j) => (
           <article key={i} className="panel">
             <button
               className="photo"
               title="点击查看大图"
               onClick={() => preview(i)}
             >
-              <Scene i={i} />
+              {task ? (
+                <img
+                  style={{ width: "100%", display: "block" }}
+                  src={taskImage(task)}
+                />
+              ) : (
+                <Scene labels={labels} i={i - submitted.length} />
+              )}
               <code>{String(j + 1).padStart(2, "0")}</code>
-              <b>{stored ? "已入库" : "已通过"}</b>
+              <b style={{ background: approved ? "" : "#d97706" }}>
+                {task?.returned
+                  ? "已退回"
+                  : !approved
+                    ? "待复核"
+                    : stored
+                      ? "已入库"
+                      : "已通过"}
+              </b>
             </button>
             <input
               type="checkbox"
@@ -577,17 +541,36 @@ function ReviewGrid({ id }: { id: number }) {
             />
             <div className="stack">
               <b>{name}</b>
-              {date.slice(5)} 17:59 · 普通图片 · 无人机
+              {task?.tags && <small>{task.tags}</small>}
+              {date.slice(5)}{" "}
+              {task
+                ? new Date(task.submitted || Date.now())
+                    .toTimeString()
+                    .slice(0, 5)
+                : "17:59"}{" "}
+              · 普通图片 · {viewpoint}
               <br />
-              未知标注员 · {tags.length} 个标注
+              {task ? "v1_demo02" : "未知标注员"} · {tags.length} 个标注
               <small>{tags.map((t) => labels[t]).join("　")}</small>
             </div>
             <footer className="row sm">
-              <Btn disabled title="仅待复核图片可退回">
+              <Btn
+                disabled={removed || approved || task?.returned}
+                on={() => decide([data[i]], false)}
+              >
                 退回
               </Btn>
-              <Btn disabled title={stored ? "图片已入库" : "图片已通过复核"}>
-                {stored ? "已入库" : "已通过"}
+              <Btn
+                disabled={removed || approved || task?.returned}
+                on={() => decide([data[i]], true)}
+              >
+                {task?.returned
+                  ? "已退回"
+                  : !approved
+                    ? "通过"
+                    : stored
+                      ? "已入库"
+                      : "已通过"}
               </Btn>
             </footer>
           </article>
@@ -623,7 +606,7 @@ function ReviewGrid({ id }: { id: number }) {
             </div>
             <div className="between">
               <span>已通过</span>
-              {n - pending} 张
+              {n - pending - returned} 张
             </div>
             <div className="between">
               <span>缺少视角</span>
@@ -647,18 +630,183 @@ function ReviewGrid({ id }: { id: number }) {
         </ResultDialog>
       )}
       {view !== null && (
-        <div
-          role="dialog"
-          aria-label="模拟图片预览"
-          className="lightbox"
-          onClick={() => preview(null)}
-        >
-          <Scene i={view} />
-          <button aria-label="关闭">
-            <X />
-          </button>
-        </div>
+        <Viewer
+          labels={labels}
+          row={data[view]}
+          seed={view - submitted.length}
+          close={() => preview(null)}
+        />
       )}
     </>
+  );
+}
+
+function Viewer({
+  labels,
+  row,
+  seed,
+  close,
+}: {
+  labels: string[];
+  row: { task?: Task; name: string; tags: number[]; viewpoint: string };
+  seed: number;
+  close: () => void;
+}) {
+  const en = useEnglish(),
+    box = useRef<HTMLDialogElement>(null),
+    stage = useRef<HTMLDivElement>(null);
+  const [visible, toggle] = useState(true),
+    [fold, setFold] = useState(false);
+  const [pan, set] = useState({ z: 1, x: 0, y: 0 }),
+    drag = useRef<{ x: number; y: number }>();
+  const { task, name, tags, viewpoint } = row;
+  function limit(z: number, x: number, y: number) {
+    const e = stage.current!,
+      w = (e.clientWidth * (z - 1)) / 2,
+      h = (e.clientHeight * (z - 1)) / 2;
+    return {
+      z,
+      x: Math.max(-w, Math.min(w, x)),
+      y: Math.max(-h, Math.min(h, y)),
+    };
+  }
+  useEffect(() => {
+    const d = box.current!,
+      el = stage.current!;
+    d.showModal();
+    function wheel(e: WheelEvent) {
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      set((old) => {
+        const z = Math.min(
+          6,
+          Math.max(1, old.z + (e.deltaY < 0 ? 0.25 : -0.25)),
+        );
+        const adjust = (a: number, c: number) => c - ((c - a) * z) / old.z;
+        return limit(
+          z,
+          adjust(old.x, e.clientX - r.left - r.width / 2),
+          adjust(old.y, e.clientY - r.top - r.height / 2),
+        );
+      });
+    }
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", wheel);
+      d.close();
+    };
+  }, []);
+  return (
+    <dialog
+      ref={box}
+      className="review-viewer"
+      aria-label={name}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === box.current) close();
+      }}
+      onKeyDown={(e) => {
+        if (
+          e.key.toLowerCase() === "h" &&
+          !e.repeat &&
+          !e.ctrlKey &&
+          !e.metaKey
+        )
+          toggle((v) => !v);
+      }}
+    >
+      <header>
+        <strong>{name}</strong>
+        <span>{Math.round(pan.z * 100)}%</span>
+        <button onClick={() => toggle(!visible)}>
+          {visible
+            ? en
+              ? "Hide annotations"
+              : "隐藏标注"
+            : en
+              ? "Show annotations"
+              : "显示标注"}
+        </button>
+        <button aria-label="关闭" onClick={close}>
+          <X size={16} />
+        </button>
+      </header>
+      <div className="rv-body">
+        <div
+          className="rv-stage"
+          ref={stage}
+          style={{ cursor: pan.z > 1 ? "grab" : "default" }}
+          onPointerDown={(e) => {
+            if (pan.z > 1) {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+            }
+          }}
+          onPointerMove={(e) => {
+            if (drag.current)
+              set(
+                limit(
+                  pan.z,
+                  e.clientX - drag.current.x,
+                  e.clientY - drag.current.y,
+                ),
+              );
+          }}
+          onLostPointerCapture={() => (drag.current = undefined)}
+        >
+          <div
+            className="rv-layer"
+            style={{
+              transform:
+                "translate(" +
+                pan.x +
+                "px," +
+                pan.y +
+                "px) scale(" +
+                pan.z +
+                ")",
+            }}
+          >
+            {task ? (
+              <img alt={name} src={taskImage(task, visible)} />
+            ) : (
+              <div className="rv-sample">
+                <Scene labels={labels} i={seed} />
+                {visible &&
+                  tags.map((tag, j) => (
+                    <i
+                      key={j}
+                      style={{
+                        left: 12 + ((seed * 23) % 60) + j * 5 + "%",
+                        top: (seed % 3) * 12 + 20 + j * 8 + "%",
+                        borderColor: colors[tag % colors.length],
+                        background: colors[tag % colors.length] + "30",
+                      }}
+                    />
+                  ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <aside className={fold ? "folded" : ""}>
+          <div>
+            {!fold && <span>批次标签 · {labels.length}</span>}
+            <button onClick={() => setFold(!fold)}>
+              {fold ? "展开" : "收起"}
+            </button>
+          </div>
+          {!fold &&
+            labels.map((l, i) => (
+              <p key={l}>
+                <i style={{ background: colors[i % colors.length] }} />
+                {l}
+              </p>
+            ))}
+        </aside>
+      </div>
+      <footer>
+        {viewpoint} · {tags.length} 个标注
+      </footer>
+    </dialog>
   );
 }

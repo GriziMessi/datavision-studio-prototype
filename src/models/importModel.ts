@@ -27,15 +27,20 @@ export const parseTags = (s: string) =>
   );
 export const views = ["不配置", "无人机", "摄像头", "手机"];
 export const isImage = (s: string) => /\.(png|jpe?g|webp|bmp)$/i.test(s);
-export type Item = { name: string; key?: string; error?: string };
-type Attrs = { view: number; tags: string[] };
+export type Item = {
+  image?: string;
+  name: string;
+  key?: string;
+  error?: string;
+};
+type Attrs = { imageKey?: string; name?: string; view: number; tags: string[] };
 type Entry = {
   name: string;
   status: "成功" | "阻断" | "重复";
   note: string;
   key?: string;
 };
-type Batch = (typeof batches)[number] & {
+export type Batch = (typeof batches)[number] & {
   names: string[];
   original: Attrs;
   assets: Map<string, Attrs>;
@@ -51,11 +56,48 @@ function copyBatch(b: (typeof batches)[number], names: string[]): Batch {
     entries: [],
   };
 }
-// Import-only, in-memory records. Keep the shared fixture and every other route unchanged.
+export const namespace =
+  "studio-abc:" +
+  (typeof location === "undefined" ? "" : location.pathname) +
+  ":";
+export function readLocal<T>(name: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(namespace + name);
+    return raw
+      ? JSON.parse(raw, (_, v) => (v?.mapEntries ? new Map(v.mapEntries) : v))
+      : fallback;
+  } catch {
+    return fallback;
+  }
+}
+export function writeLocal(name: string, value: unknown) {
+  try {
+    localStorage.setItem(
+      namespace + name,
+      JSON.stringify(value, (_, v) =>
+        v instanceof Map ? { mapEntries: Array.from(v) } : v,
+      ),
+    );
+    return true;
+  } catch {
+    return false;
+  }
+}
 let next = batches[batches.length - 1].i + 1;
 let rows = batches.map((b) =>
   copyBatch(b, b.tags === 26 ? equipment : labels.slice(0, b.tags)),
 );
+const restored = readLocal<{ rows: Batch[]; next: number } | null>(
+  "rows",
+  null,
+);
+if (restored) {
+  rows = restored.rows;
+  next = restored.next;
+}
+export function persistRows() {
+  return writeLocal("rows", { rows, next });
+}
 export const getRows = () => rows.slice();
 export function addRow(name: string, seg: boolean, names: string[]) {
   const i = next++;
@@ -77,22 +119,26 @@ export function addRow(name: string, seg: boolean, names: string[]) {
     names,
   );
   rows = [b, ...rows];
+  persistRows();
   return b;
 }
 export function removeRows(ids: number[]) {
   const chosen = new Set(ids);
   rows = rows.filter((b) => !chosen.has(b.i));
+  persistRows();
   return getRows();
 }
 export function appendAttributes(b: Batch, view: number, tags: string[]) {
   const count = b.num - b.done;
   if (!count || b.stored) return 0;
   const patch = (a: Attrs) => ({
+    ...a,
     view: view || a.view,
     tags: Array.from(new Set([...a.tags, ...tags])),
   });
   b.original = patch(b.original);
   b.assets.forEach((attrs, key) => b.assets.set(key, patch(attrs)));
+  persistRows();
   return count;
 }
 export function ingest(
@@ -102,7 +148,7 @@ export function ingest(
   view: number,
   tags: string[],
 ) {
-  const records = items.map(({ name, key, error }): Entry => {
+  const records = items.map(({ name, key, error, image }): Entry => {
     if (b.stored || error || !key)
       return {
         name,
@@ -111,16 +157,39 @@ export function ingest(
       };
     if (b.assets.has(key))
       return { name, status: "重复", note: "当前批次已存在该素材" };
-    b.assets.set(key, { view, tags });
+    let imageKey: string | undefined;
+    if (image) {
+      imageKey = "img:" + b.id + ":" + b.assets.size;
+      try {
+        const keys = Object.keys(localStorage).filter((k) =>
+          k.startsWith(namespace + "img:"),
+        );
+        if (
+          keys.reduce(
+            (n, k) => n + (localStorage.getItem(k)?.length || 0),
+            image.length,
+          ) > 3200000
+        )
+          throw Error();
+        localStorage.setItem(namespace + imageKey, image);
+      } catch {
+        return { name, status: "阻断", note: "Local storage full" };
+      }
+    }
+    b.assets.set(key, { view, tags, name, imageKey });
     b.num++;
     return { name, key, status: "成功", note: source };
   });
   b.entries = records.concat(b.entries);
+  persistRows();
   return records.filter((x) => x.status === "成功").length;
 }
-export function fileItems(files: File[], folder: boolean): Item[] {
+export async function fileItems(
+  files: File[],
+  folder: boolean,
+): Promise<Item[]> {
   const selected = folder ? files.filter((f) => isImage(f.name)) : files;
-  return selected.map((f) => ({
+  const result: Item[] = selected.map((f) => ({
     name: f.webkitRelativePath || f.name,
     key:
       "image:" +
@@ -131,6 +200,32 @@ export function fileItems(files: File[], folder: boolean): Item[] {
         ? "文件为空"
         : undefined,
   }));
+  for (const [i, file] of selected.entries()) {
+    const item = result[i];
+    if (item.error) continue;
+    try {
+      const img = await createImageBitmap(file);
+      const canvas = document.createElement("canvas");
+      canvas.width = 544;
+      canvas.height = 302;
+      const ctx = canvas.getContext("2d")!;
+      const ratio = Math.min(544 / img.width, 302 / img.height);
+      ctx.fillStyle = "#172330";
+      ctx.fillRect(0, 0, 544, 302);
+      ctx.drawImage(
+        img,
+        (544 - img.width * ratio) / 2,
+        (302 - img.height * ratio) / 2,
+        img.width * ratio,
+        img.height * ratio,
+      );
+      img.close();
+      item.image = canvas.toDataURL("image/jpeg", 0.8);
+    } catch {
+      item.error = "文件不可用";
+    }
+  }
+  return result;
 }
 export function urlItem(raw: string, kind: string): Item {
   const u = new URL(raw.trim());

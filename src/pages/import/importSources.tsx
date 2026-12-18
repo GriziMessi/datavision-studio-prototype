@@ -1,4 +1,4 @@
-import {h,Fragment} from "../../i18n";
+import { h, Fragment } from "../../i18n";
 import { useEffect, useRef, useState } from "react";
 import {
   Images,
@@ -69,7 +69,9 @@ function Drop({ index, send, alert }: Actions & { index: number }) {
     setBusy(true);
     try {
       if (zip && files.length !== 1) throw Error("请每次选择一个数据集包。");
-      const items = zip ? await dataset(files[0]) : fileItems(files, folder);
+      const items = zip
+        ? await dataset(files[0])
+        : await fileItems(files, folder);
       if (!items.length)
         throw Error("未找到图片，请点击选择包含图片的文件夹。");
       if (alive.current) send(items);
@@ -297,9 +299,7 @@ function CameraPanel({ send, alert }: Actions) {
             onChange={(e) => edit(e.target.value)}
             autoComplete="off"
             placeholder={
-              protocol
-                ? "请输入模拟平台地址"
-                : "rtsp://demo.invalid/stream"
+              protocol ? "请输入模拟平台地址" : "rtsp://demo.invalid/stream"
             }
           />
         </label>
