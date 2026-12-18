@@ -183,13 +183,14 @@ function Workspace({ logout }: { logout: () => void }) {
                 </select>
               )}
               <Language />
-              <button
-                className="moon"
-                title="切换主题"
-                onClick={() => theme(!dark)}
-              >
-                {dark ? <Sun size={15} /> : <Moon size={15} />}
-              </button>
+              <div className="theme-switch" role="group" aria-label="切换主题">
+                <button type="button" aria-pressed={!dark} onClick={() => theme(false)}>
+                  <Sun size={15} aria-hidden="true" />浅色
+                </button>
+                <button type="button" aria-pressed={dark} onClick={() => theme(true)}>
+                  <Moon size={15} aria-hidden="true" />深色
+                </button>
+              </div>
               <Account key={page} logout={logout} />
             </div>
           </header>

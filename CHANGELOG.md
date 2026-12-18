@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Added a two-card language selector on the sign-in screen and in all eight workspaces.
+- Replaced the theme button with a Light/Dark slider and smooth color transitions that respect reduced motion preferences.
+- Updated both READMEs with light and dark SVG workflow diagrams, refreshed screenshots and revised the bilingual guides.
+
 ## 1.1.0
 
 - Added a working annotation queue with box and polygon tools, drafts, image attributes and submission for review.

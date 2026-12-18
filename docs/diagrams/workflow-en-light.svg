@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="336" viewBox="0 0 1100 336" role="img" aria-labelledby="title" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">Images go from import through annotation and review. Return images for edits or archive the batch for export and training.</title>
+  <rect width="1100" height="336" rx="18" fill="#f6f8fc"/>
+  <g fill="none" stroke="#215ada" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M194 129H233 M404 129H443 M614 129H653 M826 129H852V78H884 M852 129V180H884"/>
+    <path d="M529 95V48H319V95" stroke="#a8550a"/>
+  </g>
+  <path fill="#215ada" d="M224 123l11 6-11 6z M434 123l11 6-11 6z M644 123l11 6-11 6z M874 72l11 6-11 6z M874 174l11 6-11 6z"/>
+  <path fill="#a8550a" d="M313 84h12l-6 11z"/>
+  <path stroke="#cbd7e8" d="M24 231H1076"/>
+  <g text-anchor="middle" font-weight="600" font-size="22" fill="#192d49">
+    <text x="424" y="35" fill="#a8550a" font-size="18">Return for edits</text>
+    <rect x="24" y="96" width="170" height="66" rx="12" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5"/>
+    <text x="109" y="137" fill="#192d49">Import</text>
+    <rect x="234" y="96" width="170" height="66" rx="12" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5"/>
+    <text x="319" y="137" fill="#192d49">Annotate</text>
+    <rect x="444" y="96" width="170" height="66" rx="12" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5"/>
+    <text x="529" y="137" fill="#192d49">Review</text>
+    <rect x="654" y="96" width="172" height="66" rx="12" fill="#e6efff" stroke="#215ada" stroke-width="1.5"/>
+    <text x="740" y="137" fill="#215ada">Archive batch</text>
+    <rect x="884" y="45" width="192" height="66" rx="12" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5"/>
+    <text x="980" y="86" fill="#192d49">Export dataset</text>
+    <rect x="884" y="147" width="192" height="66" rx="12" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5"/>
+    <text x="980" y="188" fill="#192d49">Model training</text>
+    <rect x="24" y="248" width="340" height="66" rx="12" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5"/>
+    <text x="194" y="289" fill="#192d49">Batches ↔ Trash</text>
+    <rect x="380" y="248" width="340" height="66" rx="12" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5"/>
+    <text x="550" y="289" fill="#192d49">Statistics</text>
+    <rect x="736" y="248" width="340" height="66" rx="12" fill="#ffffff" stroke="#cbd7e8" stroke-width="1.5"/>
+    <text x="906" y="289" fill="#192d49">System health</text>
+  </g>
+</svg>

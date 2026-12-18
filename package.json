@@ -20,7 +20,7 @@
     "vite": "6.4.6",
     "prettier": "3.5.3"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Sylvan, Qishu Wen",
   "license": "SEE LICENSE IN LICENSE",
   "packageManager": "pnpm@11.25.0",

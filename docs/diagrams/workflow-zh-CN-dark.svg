@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="336" viewBox="0 0 1100 336" role="img" aria-labelledby="title" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif">
+  <title id="title">素材经标注、复核后整批入库，可导出数据集或用于训练。退回的图片重新标注。</title>
+  <rect width="1100" height="336" rx="18" fill="#101925"/>
+  <g fill="none" stroke="#87b7ff" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M194 129H233 M404 129H443 M614 129H653 M826 129H852V78H884 M852 129V180H884"/>
+    <path d="M529 95V48H319V95" stroke="#ffbf72"/>
+  </g>
+  <path fill="#87b7ff" d="M224 123l11 6-11 6z M434 123l11 6-11 6z M644 123l11 6-11 6z M874 72l11 6-11 6z M874 174l11 6-11 6z"/>
+  <path fill="#ffbf72" d="M313 84h12l-6 11z"/>
+  <path stroke="#40516b" d="M24 231H1076"/>
+  <g text-anchor="middle" font-weight="600" font-size="22" fill="#edf4ff">
+    <text x="424" y="35" fill="#ffbf72" font-size="18">退回重标</text>
+    <rect x="24" y="96" width="170" height="66" rx="12" fill="#192536" stroke="#40516b" stroke-width="1.5"/>
+    <text x="109" y="137" fill="#edf4ff">数据导入</text>
+    <rect x="234" y="96" width="170" height="66" rx="12" fill="#192536" stroke="#40516b" stroke-width="1.5"/>
+    <text x="319" y="137" fill="#edf4ff">任务标注</text>
+    <rect x="444" y="96" width="170" height="66" rx="12" fill="#192536" stroke="#40516b" stroke-width="1.5"/>
+    <text x="529" y="137" fill="#edf4ff">质量复核</text>
+    <rect x="654" y="96" width="172" height="66" rx="12" fill="#1a3458" stroke="#87b7ff" stroke-width="1.5"/>
+    <text x="740" y="137" fill="#87b7ff">整批入库</text>
+    <rect x="884" y="45" width="192" height="66" rx="12" fill="#192536" stroke="#40516b" stroke-width="1.5"/>
+    <text x="980" y="86" fill="#edf4ff">数据集导出</text>
+    <rect x="884" y="147" width="192" height="66" rx="12" fill="#192536" stroke="#40516b" stroke-width="1.5"/>
+    <text x="980" y="188" fill="#edf4ff">模型训练</text>
+    <rect x="24" y="248" width="340" height="66" rx="12" fill="#192536" stroke="#40516b" stroke-width="1.5"/>
+    <text x="194" y="289" fill="#edf4ff">批次中心 ↔ 回收站</text>
+    <rect x="380" y="248" width="340" height="66" rx="12" fill="#192536" stroke="#40516b" stroke-width="1.5"/>
+    <text x="550" y="289" fill="#edf4ff">标注成果统计</text>
+    <rect x="736" y="248" width="340" height="66" rx="12" fill="#192536" stroke="#40516b" stroke-width="1.5"/>
+    <text x="906" y="289" fill="#edf4ff">系统健康</text>
+  </g>
+</svg>

@@ -100,4 +100,4 @@ jobs:
           gh release create "$TAG" datavision-studio.html SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "DataVision Studio $TAG" \
-            --notes "Shared batch data across import, annotation, review, statistics, and simulated training. Demo data persists locally and can be reset from the account menu. Bilingual demo. Choose 语言 → English to switch from Simplified Chinese. Enter v1_demo02 in both fields. Non-commercial use only. See LICENSE and NOTICE.md."
+            --notes "Choose English(US) from the overlapping cards menu. Switch between Light and Dark in the workspace header. Updated bilingual guides and workflow diagrams. Enter v1_demo02 in both fields. Non-commercial use only. See LICENSE and NOTICE.md."

@@ -205,8 +205,7 @@ nav button.active svg {
 .chip,
 .steps,
 .steps span,
-.user,
-.moon {
+.user {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -296,11 +295,7 @@ nav button.active svg {
   font-size: 11px;
   color: var(--muted);
 }
-.moon {
-  width: 32px;
-  height: 32px;
-  justify-content: center;
-}
+
 main {
   flex: 1;
   overflow: auto;
@@ -605,9 +600,92 @@ tbody tr:hover {
 .language>div{position:absolute;top:38px;left:50%;transform:translateX(-50%);background:var(--white,white);padding:5px;border:1px solid var(--line,#ccd4df);border-radius:10px;box-shadow:0 6px 22px #12214021}
 .language>div button{width:126px;border:none}
 .language button:hover{color:#3377ee;background:var(--tint,#eef4ff)}
-.login-screen>.language{position:absolute;top:22px;right:36px}
+.login-screen>.language{position:absolute;top:22px;right:52px}
+.language > button {
+  width: 46px;
+  justify-content: center;
+  padding: 0;
+}
+.language > button[aria-expanded=true] {
+  border-color: var(--blue, #2563eb);
+  color: var(--blue, #2563eb);
+  background: var(--tint, #eef4ff);
+}
+.theme-switch {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: none;
+  height: 34px;
+  padding: 3px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  box-shadow: inset 0 1px 3px #122a531f, inset 0 0 0 1px var(--line);
+}
+.theme-switch::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: inherit;
+  background: linear-gradient(155deg, #ffffffc9, #ffffff36),
+    color-mix(in srgb, var(--white) 65%, transparent);
+  backdrop-filter: blur(12px) saturate(155%);
+  box-shadow: inset 0 1px 1px #ffffffe0, inset 0 -1px 2px #92baf363,
+    0 2px 5px #10295124, 0 0 0 1px #ffffff42;
+  transition: transform 420ms cubic-bezier(.2,.85,.25,1.1), background-color 350ms;
+}
+.dark .theme-switch::before {
+  transform: translateX(100%);
+  background: linear-gradient(150deg, #ffffff24, #8cbfff0a), #37507699;
+  box-shadow: inset 0 1px 1px #ffffff66, inset 0 -1px 2px #85baff55,
+    0 2px 5px #0004, 0 0 0 1px #cce3ff24;
+}
+.theme-switch button {
+  position: relative;
+  width: 61px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: inherit;
+  color: var(--muted);
+  background: transparent;
+  padding: 0;
+}
+.theme-switch button:hover { color: var(--ink); }
+.theme-switch button[aria-pressed=true] { color: var(--blue); font-weight: 600; }
+.dark .theme-switch button[aria-pressed=true] { color: #e4f1ff; }
+@media (max-width: 1260px) {
+  .theme-switch button { width: 46px; }
+  .theme-switch svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch::before { transition: none; }
+}
 :lang(en) nav button{font-size:11px}
 html[lang=en] .btn{font-size:12px}
 html[lang=en] .steps span{padding:3px}
 @media(max-width:1600px){.page2 .steps,.page3 .steps{display:none}}
 @media(max-width:1100px){.steps{display:none}}
+
+/* Animate inherited palette colors together across the workspace. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #e5e7eb; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #1f2937; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #111827; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #6b7280; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #10182816; }
+@property --edge { syntax: "<color>"; inherits: true; initial-value: #d1d5db; }
+@property --white { syntax: "<color>"; inherits: true; initial-value: white; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #f3f4f6; }
+@property --dim { syntax: "<color>"; inherits: true; initial-value: #10182805; }
+@property --blue { syntax: "<color>"; inherits: true; initial-value: #2563eb; }
+@property --ok { syntax: "<color>"; inherits: true; initial-value: #16a34a; }
+@property --tint { syntax: "<color>"; inherits: true; initial-value: #2563eb14; }
+@media (prefers-reduced-motion: no-preference) {
+  .app {
+    transition-property: --bg, --fg, --ink, --muted, --line, --edge, --white, --soft, --dim, --blue, --ok, --tint;
+    transition-duration: 380ms;
+    transition-timing-function: ease-in-out;
+  }
+}
