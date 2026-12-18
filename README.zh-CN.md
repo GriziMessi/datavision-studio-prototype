@@ -8,8 +8,6 @@
 
 **v1.2.0 现已发布。** 
 
-**仅限非商业使用。**
-
 <!-- access:start -->
 [在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
 <!-- access:end -->
@@ -76,4 +74,4 @@ pnpm test
 
 [中英双语 HTML 手册](docs/user-guide/guide.html)（下载后打开） · [验证方法](docs/verification.md) · [版本记录](CHANGELOG.md)
 
-作者独立维护。允许学习、修改和非商业再发布，须保留原作者署名与项目来源。详见[使用许可](LICENSE)、[署名声明](NOTICE.md)和[第三方许可](THIRD_PARTY_LICENSES.txt)。
+作者独立维护。允许学习、修改和再发布，须保留原作者署名与项目来源。详见[使用许可](LICENSE)、[署名声明](NOTICE.md)和[第三方许可](THIRD_PARTY_LICENSES.txt)。
