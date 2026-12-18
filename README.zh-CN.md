@@ -2,22 +2,23 @@
 
 [English](README.md) · 简体中文
 
-这套交互原型展示了一个视觉数据批次从素材导入、标注复核到数据集导出的过程。访客还可以选择示例数据，查看训练前的检查结果并运行模拟作业。
+这套交互原型展示了一个视觉数据批次从素材导入、数据标注、标注复核到数据集导出和模型训练的过程。
 
-**Sylvan, Qishu Wen** · 产品经理、产品设计负责人<br>
-**仅限非商业使用**
+**Sylvan, Qishu Wen**——产品经理、产品设计负责人
 
-**v1.2.0 现已发布。** 点击双层卡片图标切换语言，使用工作台顶栏的滑块切换浅色与深色主题。
+**v1.2.0 现已发布。** 
+
+**仅限非商业使用。**
 
 <!-- access:start -->
 [在线演示](https://grizimessi.github.io/datavision-studio-prototype/) · [离线 HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [完整源码](src/) · [使用说明](docs/user-guide/guide.pdf)
 <!-- access:end -->
 
-![批次中心中的检测和分割批次、筛选条件与标注进度](docs/screenshots/zh-CN/batches.jpg)
-
 ## 用一个批次体验复核与入库
 
-登录页和工作台右上角都可以通过双层卡片图标切换语言。演示账号和密码均为 **`v1_demo02`**。请使用测试素材。
+![批次中心中的检测和分割批次、筛选条件与标注进度](docs/screenshots/zh-CN/batches.jpg)
+
+登录页和工作台右上角都可以通过双层卡片图标切换语言。演示账号和密码均为 **`v1_demo02`**。使用测试素材。
 
 1. 在「批次」搜索 `abc02016`，点击结果行打开[批次详情](docs/screenshots/zh-CN/drawer.jpg)。初始数据中有 240 张素材，其中 92 张已标注并通过复核。
 2. 点击「进入复核」，搜索 `1183`。列表只显示 [1183.png](docs/screenshots/zh-CN/filter.jpg)。点击「整批入库」，[确认框](docs/screenshots/zh-CN/archive.jpg)仍会列出全部 92 张已通过的图片。其余 148 张未标注素材不在本次入库范围内。
@@ -44,7 +45,7 @@
 | --- | --- |
 | [数据导入](docs/screenshots/zh-CN/import.jpg) | 新建或选择批次，设置视角和标签，从本机图片、视频抽帧、[数据集回导](docs/screenshots/zh-CN/dataset.jpg)等七种来源导入素材。 |
 | [批次中心](docs/screenshots/zh-CN/batches.jpg) | 按类型和状态筛选批次，查看标注进度，从详情进入导入或复核。 |
-| [标注工作区](docs/screenshots/zh-CN/annotate.jpg) | 每次最多领取 15 张图片，绘制检测框或多边形，保存草稿、提交审阅或修改退回的标注。 |
+| [标注工作区](docs/screenshots/zh-CN/annotate.jpg) | 每次领取 15 张图片，绘制检测框或多边形，保存草稿、提交审阅或修改退回的标注。 |
 | [复核与导出](docs/screenshots/zh-CN/review.jpg) | 放大图片核对标注，逐张或批量通过、退回，整批入库后导出数据集 ZIP。 |
 | [标注成果统计](docs/screenshots/zh-CN/stats.jpg) | 跟踪标注率和待审核数量，按设备、标注类型或标签筛选明细并导出 CSV。 |
 | [批次回收站](docs/screenshots/zh-CN/trash.jpg) | 按名称或短 ID 查找批次，在保留期内单个或批量恢复。 |
