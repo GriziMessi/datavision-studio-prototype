@@ -4,18 +4,19 @@ English · [简体中文](README.zh-CN.md)
 
 An interactive computer vision data management prototype covering data ingestion, annotation, quality review, dataset export and model training simulation.
 
-**Sylvan, Qishu Wen** · Product Manager & Product Design Lead<br>
-**Non-commercial use**
+**Sylvan, Qishu Wen**——Product Manager & Product Design
 
-**v1.2.0 is now available.** Use the overlapping cards to switch languages and the Light/Dark slider to change themes.
+**v1.2.0 is now available.**
+
+**Non-commercial use.**
 
 <!-- access:start -->
 [Live demo](https://grizimessi.github.io/datavision-studio-prototype/) · [Offline HTML](https://github.com/GriziMessi/datavision-studio-prototype/releases/latest/download/datavision-studio.html) · [Source](src/) · [Guide](docs/user-guide/guide.pdf)
 <!-- access:end -->
 
-![Batch center with detection and segmentation totals, filters and progress](docs/screenshots/en/batches.jpg)
-
 ## Review and archive a sample batch
+
+![Batch center with detection and segmentation totals, filters and progress](docs/screenshots/en/batches.jpg)
 
 The interface opens in Simplified Chinese. Select the overlapping cards in the upper right and choose **English(US)**. Enter **`v1_demo02` for both username and password**. Use test images only.
 
@@ -44,7 +45,7 @@ Project managers track delivery through batch progress and annotation statistics
 | --- | --- |
 | [Import](docs/screenshots/en/import.jpg) | Create or select a batch, set viewpoints and labels, and choose from seven sources including local images, video frames and [dataset ZIPs](docs/screenshots/en/dataset.jpg). |
 | [Batches](docs/screenshots/en/batches.jpg) | Filter by type and status, check labeling progress and open Import or Review from batch details. |
-| [Annotate](docs/screenshots/en/annotate.jpg) | Claim up to 15 images, draw boxes or polygons, save drafts, submit work and revise returned annotations. |
+| [Annotate](docs/screenshots/en/annotate.jpg) | Claim 15 images, draw boxes or polygons, save drafts, submit work and revise returned annotations. |
 | [Review](docs/screenshots/en/review.jpg) | Zoom in to inspect annotations, approve or return images individually or in bulk, then archive the batch and export a dataset ZIP. |
 | [Stats](docs/screenshots/en/stats.jpg) | Track labeling coverage and pending reviews. Filter by device, annotation type or label and export the results as CSV. |
 | [Trash](docs/screenshots/en/trash.jpg) | Find batches by name or short ID and restore one or several during the retention period. |
